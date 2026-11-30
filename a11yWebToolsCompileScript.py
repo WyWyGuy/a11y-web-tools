@@ -5,6 +5,8 @@ import subprocess
 import zipfile
 import urllib.request
 
+print("CONVERSION SCRIPT: Beginning conversion process")
+
 base = os.path.dirname(os.path.abspath(__file__))
 chrome_src = os.path.join(base, "A11y Web Tools Chrome Extension")
 firefox_src = os.path.join(base, "A11y Web Tools Firefox Extension")
@@ -29,6 +31,7 @@ env["PATH"] = node_dir + os.pathsep + env.get("PATH", "")
 english_words_url = ("https://raw.githubusercontent.com/WyWyGuy/tampermonkey-a11y-tools/refs/heads/main/englishWords.txt")
 english_words_path = os.path.join(chrome_src, "englishWords.txt")
 urllib.request.urlretrieve(english_words_url, english_words_path)
+print("CONVERSION SCRIPT: Dictionary downloaded")
 
 # Re-bundle the Chrome userscript
 subprocess.run(
@@ -43,11 +46,14 @@ subprocess.run(
     env=env,
     check=True
 )
+print("CONVERSION SCRIPT: autoA11yTools.js bundled")
 
 # Copy Chrome project to Firefox
 if os.path.exists(firefox_src):
     shutil.rmtree(firefox_src)
+    print("CONVERSION SCRIPT: Old Firefox files removed")
 shutil.copytree(chrome_src, firefox_src)
+print("CONVERSION SCRIPT: Firefox files copied")
 
 # Modify the Firefox manifest
 manifest_path = os.path.join(firefox_src, "manifest.json")
@@ -78,12 +84,14 @@ for resource_group in manifest.get("web_accessible_resources", []):
     ]
 with open(manifest_path, "w", encoding="utf-8") as f:
     json.dump(manifest, f, indent=2)
+print("CONVERSION SCRIPT: Firefox manifest modified")
 
 # Remove offscreen files from Firefox
 for filename in ["offscreen.js", "offscreen.html", "language_model.onnx"]:
     path = os.path.join(firefox_src, filename)
     if os.path.exists(path):
         os.remove(path)
+print("CONVERSION SCRIPT: Unnecessary Firefox files removed")
 
 # Remove offscreen logic from background.js for Firefox
 background_js_path = os.path.join(firefox_src, "background.js")
@@ -168,6 +176,7 @@ popup_js = popup_js.replace(
 )
 with open(popup_js_path, "w", encoding="utf-8") as f:
     f.write(popup_js)
+print("CONVERSION SCRIPT: Firefox files modified")
 
 # Create ZIP files while excluding development files
 def zip_project(source_dir, zip_path, excluded_files=None):
@@ -212,7 +221,11 @@ zip_project(
     chrome_zip,
     excluded_files={"language_model_compact.onnx"}
 )
+print("CONVERSION SCRIPT: Chrome zip created")
 zip_project(
     firefox_src,
     firefox_zip
 )
+print("CONVERSION SCRIPT: Firefox zip created")
+
+print("CONVERSION SCRIPT: Conversion completed")
