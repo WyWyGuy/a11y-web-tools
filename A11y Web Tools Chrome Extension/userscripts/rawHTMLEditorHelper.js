@@ -254,7 +254,7 @@
             input.style.overflowY = "hidden";
             input.style.overflowWrap = "anywhere";
             input.disabled = alt === "";
-            input.value = alt ? alt : "";
+            input.value = alt ? alt.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim() : "";
             modal.appendChild(input);
 
             function resizeInput() {
@@ -699,6 +699,7 @@
             ) {
                 suggestion = existing[0];
             }
+            suggestion = suggestion.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
 
             const result = await customAriaPrompt({
                 "aria-label": aria,
