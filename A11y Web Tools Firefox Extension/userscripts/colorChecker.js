@@ -23,6 +23,12 @@
     let bg_global = "";
     let lastTarget = null;
 
+    const numberFormat = new Intl.NumberFormat(chrome.i18n.getUILanguage(), {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+        useGrouping: false
+    });
+
     const tooltip = document.createElement('div');
     tooltip.classList.add('AccessibilityHelper', 'contrastInspector');
     tooltip.style.position = 'absolute';
@@ -300,16 +306,16 @@
             return;
         }
 
-        const ratioRounded = contrast.ratio.toFixed(2);
-        const wcagPass = contrast.passes ? '✅ Pass' : '❌ Fail';
-        const sizeNote = contrast.threshold === 3.0 ? ' (large text)' : '';
+        const ratioRounded = numberFormat.format(contrast.ratio);
+        const wcagPass = contrast.passes ? chrome.i18n.getMessage("contrastPassMessage") : chrome.i18n.getMessage("contrastFailMessage");
+        const sizeNote = contrast.threshold === 3.0 ? ' ' + chrome.i18n.getMessage("contrastLargeText") : '';
 
         color_global = colorHex;
         bg_global = bgHex;
 
         tooltip.replaceChildren();
         const textColorLine = document.createElement('div');
-        textColorLine.append(document.createTextNode(`Text: ${colorHex} `));
+        textColorLine.append(document.createTextNode(`${chrome.i18n.getMessage("contrastTextTitle")} ${colorHex} `));
         const textColorSwatch = document.createElement('span');
         Object.assign(textColorSwatch.style, {
             display: 'inline-block',
@@ -321,7 +327,7 @@
             verticalAlign: 'middle'
         });
         const textColorNote = document.createElement('small');
-        textColorNote.textContent = 'Click to copy';
+        textColorNote.textContent = chrome.i18n.getMessage("contrastInspectorClick");
         Object.assign(textColorNote.style, {
             verticalAlign: 'middle',
             fontSize: '0.75em',
@@ -331,7 +337,7 @@
         });
         textColorLine.append(textColorSwatch, textColorNote);
         const backgroundLine = document.createElement('div');
-        backgroundLine.append(document.createTextNode(`Background: ${bgHex} `));
+        backgroundLine.append(document.createTextNode(`${chrome.i18n.getMessage("contrastBackgroundTitle")} ${bgHex} `));
         const backgroundSwatch = document.createElement('span');
         Object.assign(backgroundSwatch.style, {
             display: 'inline-block',
@@ -343,7 +349,7 @@
             verticalAlign: 'middle'
         });
         const backgroundNote = document.createElement('small');
-        backgroundNote.textContent = 'Right Click to copy';
+        backgroundNote.textContent = chrome.i18n.getMessage("contrastInspectorRightClick");
         Object.assign(backgroundNote.style, {
             verticalAlign: 'middle',
             fontSize: '0.75em',
@@ -353,7 +359,7 @@
         });
         backgroundLine.append(backgroundSwatch, backgroundNote);
         const contrastLine = document.createElement('div');
-        contrastLine.textContent = `Contrast Ratio: ${ratioRounded}${sizeNote} (${wcagPass})`;
+        contrastLine.textContent = `${chrome.i18n.getMessage("contrastRatioTitle")} ${ratioRounded}${sizeNote} (${wcagPass})`;
         tooltip.append(textColorLine, backgroundLine, contrastLine);
 
         tooltip.style.display = 'block';

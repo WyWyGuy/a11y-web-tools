@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>A11y Web Tools—Help</title>
+    <title data-i18n="helpPageTitle"></title>
     <style>
         body {
             color: white;
@@ -88,222 +88,124 @@
 
 <body>
     <div class="contentBody">
-        <h1>A11y Web Tools</h1>
+        <h1 data-i18n="helpMainTitle"></h1>
 
         <hr class="separator" />
 
-        <h2>Purpose</h2>
-        <p>
-            A11y Web Tools is an extension that helps you create and inspect websites and applications to make them accessible.
-            It was designed primarily for use with the Canvas LMS, but works on any website. A11y Web Tools is intended to assist
-            accessibility testing, not replace manual review or other accessibility testing methods.
-        </p>
+        <h2 data-i18n="helpPurposeTitle"></h2>
+        <p data-i18n="helpPurposeParagraph"></p>
 
         <hr class="separator" />
         <div class="blankSpace"></div>
 
-        <h2>Tool Descriptions</h2>
+        <h2 data-i18n="helpToolDescriptionsTitle"></h2>
 
-        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_all.png">Activate All / Deactivate All<img class="toolIcon" alt="" role="presentation" src="images/helps_none.png"></h3>
-        <p>
-            These buttons toggle all primary A11y Web Tools (the six tools beneath it) at once. Your preferences are saved and
-            automatically applied when used on a Canvas page.
-        </p>
+        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_all.png"><span data-i18n="helpActivateDeactivateAll"></span><img class="toolIcon" alt="" role="presentation" src="images/helps_none.png"></h3>
+        <p data-i18n="helpActivateDeactivateAllParagraph"></p>
 
-        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_image.png">Image Overlays</h3>
-        <p>
-            Adds overlays around images that display alt text, indicate decorative images, or show a warning when alt text is
-            missing.
-        </p>
+        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_image.png"><span data-i18n="helpImageTool"></span></h3>
+        <p data-i18n="helpImageToolParagraph"></p>
 
-        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_iframe.png">Iframe Overlays</h3>
-        <p>
-            Adds overlays around iframes that display attributes such as <code>aria-label</code>, <code>aria-description</code>,
-            and <code>title</code>, or indicate when they are missing. Emoji icons show which attributes a typical screen reader
-            would announce. Red labels indicate attributes that may need to be fixed.
-        </p>
+        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_iframe.png"><span data-i18n="helpIframeTool"></span></h3>
+        <p data-i18n-code="helpIframeToolParagraph"></p>
 
-        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_heading.png">Heading Overlays</h3>
-        <p>
-            Adds overlays that label headings with their level (<code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code>, etc.).
-            This is useful for identifying whether headings are ordered properly.
-        </p>
+        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_heading.png"><span data-i18n="helpHeadingTool"></span></h3>
+        <p data-i18n-code="helpHeadingToolParagraph"></p>
 
-        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_table.png">Table Overlays</h3>
-        <p>
-            Adds overlays only to tables that have potential issues (for example, missing <code>scope</code> attributes, missing
-            header cells, or the use of merged cells). Additional settings can also enable highlighting table header cells for all
-            tables.
-        </p>
+        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_table.png"><span data-i18n="helpTableTool"></span></h3>
+        <p data-i18n-code="helpTableToolParagraph"></p>
 
-        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_color.png">Contrast Highlighting</h3>
-        <p>
-            Highlights text that fails WCAG color-contrast requirements. The analysis accounts for text size, text color, and
-            background color. Hovering over the highlighted text shows recommended changes to either the text color or background
-            color to satisfy color contrast requirements. While hovering, <code>Shift + left-click</code> to copy the hex code for the
-            recommended text color or <code>Shift + right-click</code> to copy the hex code for the recommended background color.
-        </p>
+        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_color.png"><span data-i18n="helpContrastTool"></span></h3>
+        <p data-i18n-code="helpContrastToolParagraph"></p>
 
-        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_lang.png">Language Highlighting</h3>
-        <p>
-            Highlights text that may require a change to the <code>lang</code> attribute. This uses a combination of a local
-            AI language prediction model and a large dictionary of English words. The tool tries to determine the language of the
-            text and compares it with the <code>lang</code> attribute it has. If they don't match, the text is flagged as a potential
-            error. Neither the dictionary nor the AI model are perfect, so false positives can occur.
-        </p>
+        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_lang.png"><span data-i18n="helpLangTool"></span></h3>
+        <p data-i18n-code="helpLangToolParagraph"></p>
 
-        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_table.png"><img class="toolIcon" alt="" role="presentation" src="images/helps_iframe.png"><img class="toolIcon" alt="" role="presentation" src="images/helps_paragraph.png">Count Elements</h3>
-        <p>
-            Provides three counting options that add 1-indexed overlays to tables, iframes, or paragraphs. This makes it easier
-            to find the n-th element when reviewing accessibility reports.
-        </p>
+        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_table.png"><img class="toolIcon" alt="" role="presentation" src="images/helps_iframe.png"><img class="toolIcon" alt="" role="presentation" src="images/helps_paragraph.png"><span data-i18n="helpCountTools"></span></h3>
+        <p data-i18n="helpCountToolsParagraph"></p>
 
-        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_coding.png">Raw HTML Editor</h3>
-        <p>
-            When enabled, this tool automatically switches the Canvas editor from the graphical editor to the raw HTML view. 
-            This setting preserves your preference for the raw HTML editor.
-        </p>
+        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_coding.png"><span data-i18n="helpRawEditor"></span></h3>
+        <p data-i18n="helpRawEditorParagraph"></p>
 
-        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_dropdown.png">Open Dropdown Menus</h3>
-        <p>
-            When enabled, loading a Canvas page automatically expands dropdown menus so all content is visible for inspection. Note
-            that Canvas sometimes expects only one dropdown to be open at a time, so the resulting layout may appear differently than
-            it would normally.
-        </p>
+        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_dropdown.png"><span data-i18n="helpDropdowns"></span></h3>
+        <p data-i18n="helpDropdownsParagraph"></p>
 
-        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_cursor.png">Color Contrast Inspector</h3>
-        <p>
-            Enables a hover inspector that shows the hex codes for text and background colors. Use <code>right/left click</code>
-            to copy hex codes. The inspector also reports whether the color contrast passes WCAG guidelines, taking font size into account.
-        </p>
+        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_cursor.png"><span data-i18n="helpContrastInspector"></span></h3>
+        <p data-i18n-code="helpContrastInspectorParagraph"></p>
 
-        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_spreadsheet.png">Download SLA Files</h3>
-        <p>
-            If you are on a Teamwork page, this tool attempts to download SLA reports using existing filters that contain <code>SLA - </code>
-            in their filter name.
-        </p>
+        <h3 class="verticalAlign"><img class="toolIcon" alt="" role="presentation" src="images/helps_spreadsheet.png"><span data-i18n="helpDownloadSLA"></span></h3>
+        <p data-i18n-code="helpDownloadSLAParagraph"></p>
 
         <hr class="separator" />
         <div class="blankSpace"></div>
 
-        <h2>User Settings</h2>
+        <h2 data-i18n="helpUserSettingsTitle"></h2>
 
-        <h3>Run Enabled Tools on <strong>All</strong> Pages</h3>
-        <p>
-            When enabled, the main six A11y tools will automatically run (if enabled), regardless of what page is being viewed. Your 
-            per-tool preferences are saved.
-        </p>
+        <h3 data-i18n-bold="helpSettingRunAlways"></h3>
+        <p data-i18n="helpSettingRunAlwaysParagraph"></p>
 
-        <h3>Enable Numpad <code>+</code> / <code>-</code> Hotkeys for A11y Tools</h3>
-        <p>
-            When enabled, the numpad <code>+</code> key activates all primary a11y tools and the numpad <code>-</code> key
-            deactivates them all.
-        </p>
+        <h3 data-i18n-code="helpSettingNumpadHotkeys"></h3>
+        <p data-i18n-code="helpSettingNumpadHotkeysParagraph"></p>
 
-        <h3>Enable <code><span class="altKey">Alt</span> + &darr;</code> / <code>&uarr;</code> to Expand/Collapse Dropdowns</h3>
-        <p>
-            When enabled, using <code><span class="altKey">Alt</span> + &darr;</code> expands all Canvas dropdowns and
-            <code><span class="altKey">Alt</span> + &uarr;</code> collapses them.
-        </p>
+        <h3 data-i18n-code-altKey="helpSettingDropdownHotkeys"></h3>
+        <p data-i18n-code-altKey="helpSettingDropdownHotkeysParagraph"></p>
 
-        <h3>Enable Raw HTML Editor Highlights</h3>
-        <p>When enabled, the raw HTML editor in Canvas highlights elements related to accessibility, including:</p>
+        <h3 data-i18n="helpSettingHighlights"></h3>
+        <p data-i18n="helpSettingHighlightsIntro"></p>
         <ul>
-            <li><code>aria-label="..."</code></li>
-            <li><code>title="..."</code> or <code>aria-description="..."</code></li>
-            <li><code>alt="..."</code></li>
-            <li><code>&lt;table&gt;</code> (table tags)</li>
-            <li><code>&lt;h#&gt;...&lt;/h#&gt;</code> (heading tags; darker for larger headings)</li>
-            <li><code>lang="..."</code></li>
-            <li>Invisible links</li>
+            <li data-i18n-code="helpSettingHighlightsAriaLabel"></li>
+            <li data-i18n-code="helpSettingHighlightsAriaDescription"></li>
+            <li data-i18n-code="helpSettingHighlightsAlt"></li>
+            <li data-i18n-code="helpSettingHighlightsTable"></li>
+            <li data-i18n-code="helpSettingHighlightsHeading"></li>
+            <li data-i18n-code="helpSettingHighlightsLang"></li>
+            <li data-i18n="helpSettingHighlightsInvisibleLinks"></li>
         </ul>
 
-        <h3>Enable Additional Raw Editor Toolbar</h3>
-        <p>
-            When enabled, the raw HTML editor in Canvas receives an additional menu that includes a refined search tool (integrates
-            with <code><span class="modifierKey">Ctrl</span> + F</code>), an easier-to-access Save button, and alt text and aria-label
-            fixing tools. Activating these will prompt you to choose or type an accessible alternatives for each image or iframe.
-            Finally, enabling this option also adds the ability to save edits with <code><span class="modifierKey">Ctrl</span> + S</code>.
-        </p>
+        <h3 data-i18n="helpSettingAdditionalToolbar"></h3>
+        <p data-i18n-code-modKey="helpSettingAdditionalToolbarParagraph"></p>
 
-        <h3>Expand Canvas Edit Pages by Default</h3>
-        <p>
-            When enabled, the editors in Canvas open in a larger view by default. This includes both the graphical editor and
-            the raw HTML editor.
-        </p>
+        <h3 data-i18n="helpSettingExpandEditor"></h3>
+        <p data-i18n="helpSettingExpandEditorParagraph"></p>
 
-        <h3>Highlight Table Headers</h3>
-        <p>
-            When enabled, the main a11y table tool will also highlight all <code>&lt;th&gt;</code> header cells, making them
-            easier to identify.
-        </p>
+        <h3 data-i18n="helpSettingHighlightTableHeaders"></h3>
+        <p data-i18n-code="helpSettingHighlightTableHeadersParagraph"></p>
 
-        <h3>Enable Counting Canvas Modules</h3>
-        <p>
-            When enabled, overlays will be added to count Canvas modules on the Modules page and the Home page (if applicable).
-            Overlays are 1-indexed. Each module overlay also includes a link to open all pages in that module.
-        </p>
+        <h3 data-i18n="helpSettingModuleCounting"></h3>
+        <p data-i18n="helpSettingModuleCountingParagraph"></p>
 
-        <h3>Enable Canvas File Paths on Hover</h3>
-        <p>
-            When enabled, hovering over a file on the Canvas Files page shows the file path as a tooltip and adds a link to open
-            the folder that contains the file. This especially helps when using the Canvas file search tool.
-        </p>
+        <h3 data-i18n="helpSettingFilePaths"></h3>
+        <p data-i18n="helpSettingFilePathsParagraph"></p>
 
-        <h3>Enable <code><span class="modifierKey">Ctrl</span> + Q</code> for H5P Language Replacement</h3>
-        <p>
-            When enabled, this setting allows you to apply the currently chosen language attribute to highlighted text
-            within H5P activities by using <code><span class="modifierKey">Ctrl</span> + Q</code>. Additionally, when
-            you open the language selection menu within H5P activities, it will automatically scroll to the currently
-            chosen language.
-        </p>
+        <h3 data-i18n-code-modKey="helpSettingH5PHotkey"></h3>
+        <p data-i18n-code-modKey="helpSettingH5PHotkeyParagraph"></p>
 
-        <h3>Current H5P Language</h3>
-        <p>
-            This setting allows you to choose which language to use for the above setting. Language input is case insensitive
-            and utilizes a partial match. This setting is persistent.
-        </p>
+        <h3 data-i18n="helpSettingCurrentLanguage"></h3>
+        <p data-i18n="helpSettingCurrentLanguageParagraph"></p>
 
         <hr class="separator" />
         <div class="blankSpace"></div>
 
-        <h2>Frequently Asked Questions</h2>
+        <h2 data-i18n="helpQuestionsTitle"></h2>
 
-        <h3>What does "a11y" mean?</h3>
-        <p>
-            A11y is the standard abbreviation for "accessibility". The number 11 represents the eleven letters between "a" and "y".
-        </p>
+        <h3 data-i18n="helpQuestionA11y"></h3>
+        <p data-i18n="helpAnswerA11y"></p>
 
-        <h3>Why aren't the a11y tools automatically running?</h3>
-        <p>
-            By default, the a11y tools only automatically run on Canvas content pages. Since some pages on Canvas don't support
-            editing, the tools won't automatically run on those. This includes pages like Modules, Files, Settings, and similar
-            views. To have the tools automatically run everywhere, enable the <strong>Run Enabled Tools on AllPages</strong>
-            setting and ensure the a11y tools are enabled.
-        </p>
+        <h3 data-i18n="helpQuestionNotRunning"></h3>
+        <p data-i18n-bold="helpAnswerNotRunning"></p>
 
-        <h3>Why doesn't the page update when I change a setting?</h3>
-        <p>
-            Some tools and settings require a page refresh to take effect. If you don't see changes happen, try
-            reloading the page.
-        </p>
+        <h3 data-i18n="helpQuestionPageUpdate"></h3>
+        <p data-i18n="helpAnswerPageUpdate"></p>
 
-        <h3>Why aren't my a11y tool settings preserved?</h3>
-        <p>
-            Tool settings are only saved on pages that the tools will also automatically run on. If you enable
-            tools on a page where they don't run (such as the Modules page), those preferences won't be saved.
-            When the <strong>Run Enabled Tools on All Pages</strong> setting is enabled, changes to a11y tool
-            settings will always be preserved.
-        </p>
+        <h3 data-i18n="helpQuestionSettingsPreserved"></h3>
+        <p data-i18n-bold="helpAnswerSettingsPreserved"></p>
 
-        <h3>Why isn't the Canvas edit box expanding?</h3>
-        <p>
-            The edit box only expands when there's enough content to benefit from the expansion.
-            If the page content is too small, the extension won't expand the edit box.
-        </p>
+        <h3 data-i18n="helpQuestionEditorExpanding"></h3>
+        <p data-i18n="helpAnswerEditorExpanding"></p>
     </div>
 
-    <script src="help.js"></script>
+    <script src="localize.js" defer></script>
+    <script src="help.js" defer></script>
 </body>
 
 </html>

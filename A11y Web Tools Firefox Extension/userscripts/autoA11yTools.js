@@ -381,9 +381,9 @@
         }
 
         function getAltText(img) {
-            if (!img.hasAttribute('alt')) return '[Missing]';
+            if (!img.hasAttribute('alt')) return chrome.i18n.getMessage("a11yAltMissing");
             const alt = img.alt.trim();
-            return alt || '[Decorative]';
+            return alt || chrome.i18n.getMessage("a11yAltDecorative");
         }
 
         function scanImages() {
@@ -399,7 +399,7 @@
                 const label = document.createElement('div');
                 label.className = 'A11y-img-label';
                 const safeAlt = escapeHtml(altText);
-                label.innerHTML = `<span style="color:${altText === "[Missing]" ? "#c00" : "#060"}">Alt Text: ${safeAlt}</span>`;
+                label.innerHTML = `<span style="color:${altText === chrome.i18n.getMessage("a11yAltMissing") ? "#c00" : "#060"}">${chrome.i18n.getMessage("a11yAltCurrent", safeAlt)}</span>`;
                 overlayContainer.appendChild(label);
 
                 const border = document.createElement('div');
@@ -423,7 +423,7 @@
                         if (newAltText !== currentAltText) {
                             currentAltText = newAltText;
                             const newSafeAlt = escapeHtml(newAltText);
-                            const newLabel = `<span style="color:${newAltText === "[Missing]" ? "#c00" : "#060"}">Alt Text: ${newSafeAlt}</span>`;
+                            const newLabel = `<span style="color:${newAltText === chrome.i18n.getMessage("a11yAltMissing") ? "#c00" : "#060"}">${chrome.i18n.getMessage("a11yAltCurrent", newSafeAlt)}</span>`;
                             label.innerHTML = newLabel;
                         }
                     } else {
@@ -555,39 +555,39 @@
         }
 
         function getLabelText(f) {
-            let title = f.title?.trim() || '[Empty]';
+            let title = f.title?.trim() || chrome.i18n.getMessage("a11yIframeEmpty");
 
             let ariaLabel = f.getAttribute('aria-label');
             let ariaLabelFrom = '';
             if (!ariaLabel && f.hasAttribute('aria-labelledby')) {
                 ariaLabel = f.getAttribute('aria-labelledby')
                     .split(' ')
-                    .map(id => document.getElementById(id)?.textContent?.trim() || '[Missing]')
+                    .map(id => document.getElementById(id)?.textContent?.trim() || chrome.i18n.getMessage("a11yIframeMissing"))
                     .join(', ');
-                ariaLabelFrom = ' (uses labelledby)';
+                ariaLabelFrom = ` ${chrome.i18n.getMessage("a11yIframeUsesLabelledBy")}`;
             }
-            if (!ariaLabel) ariaLabel = '[Missing]';
+            if (!ariaLabel) ariaLabel = chrome.i18n.getMessage("a11yIframeMissing");
 
             let ariaDesc = f.getAttribute('aria-description');
             let ariaDescFrom = '';
             if (!ariaDesc && f.hasAttribute('aria-describedby')) {
                 ariaDesc = f.getAttribute('aria-describedby')
                     .split(' ')
-                    .map(id => document.getElementById(id)?.textContent?.trim() || '[Empty]')
+                    .map(id => document.getElementById(id)?.textContent?.trim() || chrome.i18n.getMessage("a11yIframeEmpty"))
                     .join(', ');
-                ariaDescFrom = ' (uses describedby)';
+                ariaDescFrom = ` ${chrome.i18n.getMessage("a11yIframeUsesDescribedBy")}`;
             }
-            if (!ariaDesc) ariaDesc = '[Empty]';
+            if (!ariaDesc) ariaDesc = chrome.i18n.getMessage("a11yIframeEmpty");
 
-            const ariaLabelEmoji = ariaLabel !== '[Missing]' ? '🔊' : '🔇';
-            const ariaDescEmoji = ariaDesc !== '[Empty]' ? '🔊' : '🔇';
+            const ariaLabelEmoji = ariaLabel !== chrome.i18n.getMessage("a11yIframeMissing") ? '🔊' : '🔇';
+            const ariaDescEmoji = ariaDesc !== chrome.i18n.getMessage("a11yIframeEmpty") ? '🔊' : '🔇';
             const titleEmoji =
-                  title !== '[Empty]' && ariaLabel === '[Missing]' && ariaDesc === '[Empty]'
+                  title !== chrome.i18n.getMessage("a11yIframeEmpty") && ariaLabel === chrome.i18n.getMessage("a11yIframeMissing") && ariaDesc === chrome.i18n.getMessage("a11yIframeEmpty")
             ? '🔊'
             : '🔇';
 
-            const ariaLabelColor = ariaLabel === '[Missing]' || ariaLabel.toLowerCase().includes('video player') ? '#c00' : '#060';
-            const ariaDescColor = ariaDesc !== '[Empty]' ? '#c00' : '#060';
+            const ariaLabelColor = ariaLabel === chrome.i18n.getMessage("a11yIframeMissing") || ariaLabel.toLowerCase().includes('video player') ? '#c00' : '#060';
+            const ariaDescColor = ariaDesc !== chrome.i18n.getMessage("a11yIframeEmpty") ? '#c00' : '#060';
             const titleColor = titleEmoji === '🔊' ? '#c00' : '#060';
 
             return (
@@ -1169,6 +1169,12 @@
             overlayContainer._trackedElements = new Set();
         }
 
+        const numberFormat = new Intl.NumberFormat(chrome.i18n.getUILanguage(), {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+            useGrouping: false
+        });
+
         function luminance(r, g, b) {
             const a = [r, g, b].map(v => {
                 v /= 255;
@@ -1618,7 +1624,7 @@
                 defaultColor.className = 'A11y-contrast-segment';
                 defaultColor.style.backgroundColor = passesContrastResult.bg;
                 defaultColor.style.color = passesContrastResult.color;
-                defaultColor.innerHTML = `${rgbToHex(passesContrastResult.color)} on ${rgbToHex(passesContrastResult.bg)} fails color contrast.<br>(${passesContrastResult.ratio.toFixed(2)}:1, ${passesContrastResult.threshold.toFixed(2)}:1 required)`;
+                defaultColor.innerHTML = chrome.i18n.getMessage("a11yContrastFailsMessage", [rgbToHex(passesContrastResult.color), rgbToHex(passesContrastResult.bg)]) + "<br>" + chrome.i18n.getMessage("a11yContrastFailsRatio", [numberFormat.format(passesContrastResult.ratio), numberFormat.format(passesContrastResult.threshold)]);
                 recommendedColors.appendChild(defaultColor);
 
                 let newColors = { text: null, background: null };
@@ -1650,7 +1656,7 @@
 
                         defaultColor.style.backgroundColor = newPassesContrastResult.bg;
                         defaultColor.style.color = newPassesContrastResult.color;
-                        const newLabelDefaultColor = `${rgbToHex(newPassesContrastResult.color)} on ${rgbToHex(newPassesContrastResult.bg)} fails color contrast.<br>(${newPassesContrastResult.ratio.toFixed(2)}:1, ${newPassesContrastResult.threshold.toFixed(2)}:1 required)`;
+                        const newLabelDefaultColor = chrome.i18n.getMessage("a11yContrastFailsMessage", [rgbToHex(newPassesContrastResult.color), rgbToHex(newPassesContrastResult.bg)]) + "<br>" + chrome.i18n.getMessage("a11yContrastFailsRatio", [numberFormat.format(newPassesContrastResult.ratio), numberFormat.format(newPassesContrastResult.threshold)]);
                         if (defaultColor.innerHTML !== newLabelDefaultColor) {
                             defaultColor.innerHTML = newLabelDefaultColor;
                         }
@@ -1658,7 +1664,7 @@
                         if (newColors.text) {
                             newText.style.backgroundColor = newPassesContrastResult.bg;
                             newText.style.color = newColors.text;
-                            const newLabelNewText = `Change the text to ${rgbToHex(newColors.text)}.<br>(Shift + click to copy hex code)`;
+                            const newLabelNewText = chrome.i18n.getMessage("a11yContrastSuggestText", rgbToHex(newColors.text)) + "<br>" + chrome.i18n.getMessage("a11yContrastClickCopy");
                             if (newText.innerHTML !== newLabelNewText) {
                                 newText.innerHTML = newLabelNewText;
                             }
@@ -1671,7 +1677,7 @@
                         if (newColors.background) {
                             newBackground.style.backgroundColor = newColors.background;
                             newBackground.style.color = newPassesContrastResult.color;
-                            const newLabelNewBackground = `Or change the background to ${rgbToHex(newColors.background)}.<br>(Shift + right-click to copy hex code)`;
+                            const newLabelNewBackground = chrome.i18n.getMessage("a11yContrastSuggestBackground", rgbToHex(newColors.background)) + "<br>" + chrome.i18n.getMessage("a11yContrastRightClickCopy");
                             if (newBackground.innerHTML !== newLabelNewBackground) {
                                 newBackground.innerHTML = newLabelNewBackground;
                             }
@@ -1964,6 +1970,12 @@
             overlayContainer._trackedMatches = new Map();
         }
 
+        const numberFormat = new Intl.NumberFormat(chrome.i18n.getUILanguage(),{
+            style: "percent",
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
         async function predictLanguage(text) {
             const cached = getCachedLanguage(text);
             if (cached) {
@@ -1979,11 +1991,11 @@
                     return response;
                 } else {
                     console.error("Language model failed:", response?.error);
-                    return { language: 'unknown', confidence: 0, probabilities: [] };
+                    return { language: chrome.i18n.getMessage("a11yLangUnknownLanguage"), confidence: 0, probabilities: [] };
                 }
             } catch (error) {
                 console.error("No response from language model:", error);
-                return { language: 'unknown', confidence: 0, probabilities: [] };
+                return { language: chrome.i18n.getMessage("a11yLangUnknownLanguage"), confidence: 0, probabilities: [] };
             }
         }
 
@@ -2012,12 +2024,12 @@
 
             const declaredLang = document.createElement('div');
             declaredLang.className = 'A11y-lang-segment';
-            declaredLang.textContent = 'Declared Language: ' + declaredLanguage;
+            declaredLang.textContent = chrome.i18n.getMessage("a11yLangDeclared", declaredLanguage);
             langInfo.appendChild(declaredLang);
 
             const detectedLang = document.createElement('div');
             detectedLang.className = 'A11y-lang-segment';
-            detectedLang.textContent = 'Detected Language: ' + detectedLanguage;
+            detectedLang.textContent = chrome.i18n.getMessage("a11yLangDetected", detectedLanguage);
             langInfo.appendChild(detectedLang);
 
             const confidenceLang = document.createElement('div');
@@ -2025,21 +2037,21 @@
             langInfo.appendChild(confidenceLang);
 
             function updateInfo(declaredLanguage, detectedLanguage, confidence) {
-                const newDeclaredLang = 'Declared Language: ' + declaredLanguage;
+                const newDeclaredLang = chrome.i18n.getMessage("a11yLangDeclared", declaredLanguage);
                 if (declaredLang.textContent !== newDeclaredLang) {
                     declaredLang.textContent = newDeclaredLang;
                 }
-                const newDetectedLang = 'Detected Language: ' + detectedLanguage;
+                const newDetectedLang = chrome.i18n.getMessage("a11yLangDetected", detectedLanguage);
                 if (detectedLang.textContent !== newDetectedLang) {
                     detectedLang.textContent = newDetectedLang;
                 }
                 if (Number.isNaN(Number(confidence))) {
-                    const newConfidenceLang = `Confidence: ${confidence}`;
+                    const newConfidenceLang = chrome.i18n.getMessage("a11yLangConfidence", confidence);
                     if (confidenceLang.textContent !== newConfidenceLang) {
                         confidenceLang.textContent = newConfidenceLang;
                     }
                 } else {
-                    const newConfidenceLang = 'Confidence: ' + (confidence * 100).toFixed(2) + '%';
+                    const newConfidenceLang = chrome.i18n.getMessage("a11yLangConfidence", numberFormat.format(confidence));
                     if (confidenceLang.textContent !== newConfidenceLang) {
                         confidenceLang.textContent = newConfidenceLang;
                     }
@@ -2121,7 +2133,7 @@
                 let entry = nodeMap.get(start);
 
                 if (!entry) {
-                    const borderResult = createBorder(declaredLanguage, "non-english", "Unknown");
+                    const borderResult = createBorder(declaredLanguage, chrome.i18n.getMessage("a11yLangNonEnglish"), chrome.i18n.getMessage("a11yLangUnknownConfidence"));
                     const border = borderResult.border;
                     const popup = borderResult.popup;
                     const highlightBorder = borderResult.highlightBorder;
@@ -2370,17 +2382,17 @@
             } else {
                 const segments = popup.querySelectorAll('.A11y-lang-segment');
                 if (segments.length >= 3) {
-                    const newSegment0 = 'Declared Language: ' + declaredLanguage;
+                    const newSegment0 = chrome.i18n.getMessage("a11yLangDeclared", declaredLanguage);
                     if (segments[0].textContent !== newSegment0) {
                         segments[0].textContent = newSegment0;
                     }
-                    const newSegment1 = 'Detected Language: ' + match.detectedLanguage;
+                    const newSegment1 = chrome.i18n.getMessage("a11yLangDetected", match.detectedLanguage);
                     if (segments[1].textContent !== newSegment1) {
                         segments[1].textContent = newSegment1;
                     }
                     const newSegment2 = Number.isNaN(Number(match.confidence))
-                        ? `Confidence: ${match.confidence}`
-                        : 'Confidence: ' + (match.confidence * 100).toFixed(2) + '%';
+                        ? chrome.i18n.getMessage("a11yLangConfidence", match.confidence)
+                        : chrome.i18n.getMessage("a11yLangConfidence", numberFormat.format(match.confidence));
                     if (segments[2].textContent !== newSegment2) {
                         segments[2].textContent = newSegment2;
                     }
@@ -2427,8 +2439,8 @@
                 return {
                     start: match.index,
                     length: match[0].length,
-                    detectedLanguage: 'non-english',
-                    confidence: 'Unknown'
+                    detectedLanguage: chrome.i18n.getMessage("a11yLangNonEnglish"),
+                    confidence: chrome.i18n.getMessage("a11yLangUnknownConfidence")
                 };
             }
             return null;
@@ -2547,6 +2559,8 @@
             overlayContainer._trackedElements = new Set();
         }
 
+        const numberFormat = new Intl.NumberFormat(chrome.i18n.getUILanguage(), {maximumFractionDigits: 0});
+
         function highlightHeaders(table) {
             table.querySelectorAll('th').forEach(header => {
                 header.style.outline = "2px solid rgba(255, 128, 0, 0.6)";
@@ -2569,7 +2583,7 @@
 
             const hasAnyTH = table.querySelector('th') !== null;
             if (!hasAnyTH) {
-                issues.push('Table does not contain any &lt;th&gt; header cells');
+                issues.push(chrome.i18n.getMessage("a11yTableHeadersMissing"));
             }
 
             rows.forEach((row, rowIndex) => {
@@ -2580,16 +2594,16 @@
                     const cspan = parseInt(cell.getAttribute('colspan') || '1', 10);
 
                     if (rspan > 1) {
-                        issues.push(`Column ${colIndex + 1} has a cell spanning ${rspan} rows`);
+                        issues.push(chrome.i18n.getMessage("a11yTableRowSpan", [numberFormat.format(colIndex + 1), numberFormat.format(rspan)]));
                     }
                     if (cspan > 1) {
-                        issues.push(`Row ${rowIndex + 1} has a cell spanning ${cspan} columns`);
+                        issues.push(chrome.i18n.getMessage("a11yTableColSpan", [numberFormat.format(rowIndex + 1), numberFormat.format(cspan)]));
                     }
 
                     if (cell.tagName.toLowerCase() === 'th') {
                         const scope = cell.getAttribute('scope');
                         if (!scope) {
-                            issues.push(`Header cell in row ${rowIndex + 1} is missing a scope attribute`);
+                            issues.push(chrome.i18n.getMessage("a11yTableScopeMissing", numberFormat.format(rowIndex + 1)));
                         }
                     }
                 });
@@ -2853,7 +2867,7 @@
         })
     }
 
-    // Rebounced scanner for any page changes (like dropdowns) to force update
+    // Debounced scanner for any page changes (like dropdowns) to force update
     let resizeTimeout;
     const ro = new ResizeObserver(() => {
         clearTimeout(resizeTimeout);

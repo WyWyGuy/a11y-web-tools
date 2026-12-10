@@ -231,61 +231,62 @@
     </div>
     
     <div id="mainControls">
-        <h1 class="mainTitle">A11y Web Tools</h1>
+        <h1 class="mainTitle" data-i18n="mainTitleText"></h1>
         <hr class="separator" />
 
         <div class="evenSpacing">
-            <button class="menuButton green" title="Activate all a11y web tools" id="activateAllA11yTools"><img class="buttonImg" src="images/all.svg" alt="" /></button>
-            <button class="menuButton red" title="Deactivate all a11y web tools" id="deactivateAllA11yTools"><img class="buttonImg" src="images/none.svg" alt="" /></button>
+            <button class="menuButton green" data-i18n-title="activateAllTitle" id="activateAllA11yTools"><img class="buttonImg" src="images/all.svg" alt="" /></button>
+            <button class="menuButton red" data-i18n-title="deactivateAllTitle" id="deactivateAllA11yTools"><img class="buttonImg" src="images/none.svg" alt="" /></button>
         </div>
 
         <div class="lineBreak"></div>
 
         <div class="evenSpacing">
-            <button class="menuButton" title="Toggle image overlays" id="toggleImageOverlays"><img class="buttonImg" src="images/image.svg" alt="" /></button>
-            <button class="menuButton" title="Toggle iframe overlays" id="toggleIframeOverlays"><img class="buttonImg" src="images/iframe.svg" alt="" /></button>
-            <button class="menuButton" title="Toggle heading overlays" id="toggleHeadingOverlays"><img class="buttonImg" src="images/heading.svg" alt="" /></button>
+            <button class="menuButton" data-i18n-title="toggleImageTitle" id="toggleImageOverlays"><img class="buttonImg" src="images/image.svg" alt="" /></button>
+            <button class="menuButton" data-i18n-title="toggleIframeTitle" id="toggleIframeOverlays"><img class="buttonImg" src="images/iframe.svg" alt="" /></button>
+            <button class="menuButton" data-i18n-title="toggleHeadingTitle" id="toggleHeadingOverlays"><img class="buttonImg" src="images/heading.svg" alt="" /></button>
         </div>
 
         <div class="lineBreak"></div>
 
         <div class="evenSpacing">
-            <button class="menuButton" title="Toggle table issue overlays" id="toggleTableOverlays"><img class="buttonImg" src="images/table.svg" alt="" /></button>
-            <button class="menuButton" title="Toggle contrast issue highlighting" id="toggleContrastHighlights"><img class="buttonImg" src="images/color.svg" alt="" /></button>
-            <button class="menuButton" title="Toggle potential lang tag issue highlighting" id="toggleLangTagHighlights"><img class="buttonImg" src="images/lang.svg" alt="" /></button>
-        </div>
-
-        <div class="lineBreak"></div>
-
-        <hr class="separator" />
-
-        <h2 class="subTitle">Count Elements</h2>
-        <div class="evenSpacing">
-            <button class="menuButton" title="Toggle table counting overlays" id="toggleTableCounting"><img class="buttonImg" src="images/table.svg" alt="" /></button>
-            <button class="menuButton" title="Toggle iframe counting overlays" id="toggleIframeCounting"><img class="buttonImg" src="images/iframe.svg" alt="" /></button>
-            <button class="menuButton" title="Toggle paragraph counting overlays" id="toggleParagraphCounting"><img class="buttonImg" src="images/paragraph.svg" alt="" /></button>
+            <button class="menuButton" data-i18n-title="toggleTableTitle" id="toggleTableOverlays"><img class="buttonImg" src="images/table.svg" alt="" /></button>
+            <button class="menuButton" data-i18n-title="toggleContrastTitle" id="toggleContrastHighlights"><img class="buttonImg" src="images/color.svg" alt="" /></button>
+            <button class="menuButton" data-i18n-title="toggleLangTitle" id="toggleLangTagHighlights"><img class="buttonImg" src="images/lang.svg" alt="" /></button>
         </div>
 
         <div class="lineBreak"></div>
 
         <hr class="separator" />
 
+        <h2 class="subTitle" data-i18n="countElementsSubtitle"></h2>
         <div class="evenSpacing">
-            <button class="menuButton" title="Use raw HTML editor by default" id="toggleDefaultEditor"><img class="buttonImg" src="images/coding.svg" alt="" /></button>
-            <button class="menuButton" title="Open dropdown menus by default" id="toggleDefaultDropdownMenus"><img class="buttonImg" src="images/dropdown.svg" alt="" /></button>
+            <button class="menuButton" data-i18n-title="toggleTableCountingTitle" id="toggleTableCounting"><img class="buttonImg" src="images/table.svg" alt="" /></button>
+            <button class="menuButton" data-i18n-title="toggleIframeCountingTitle" id="toggleIframeCounting"><img class="buttonImg" src="images/iframe.svg" alt="" /></button>
+            <button class="menuButton" data-i18n-title="toggleParagraphCountingTitle" id="toggleParagraphCounting"><img class="buttonImg" src="images/paragraph.svg" alt="" /></button>
+        </div>
+
+        <div class="lineBreak"></div>
+
+        <hr class="separator" />
+
+        <div class="evenSpacing">
+            <button class="menuButton" data-i18n-title="toggleRawEditorTitle" id="toggleDefaultEditor"><img class="buttonImg" src="images/coding.svg" alt="" /></button>
+            <button class="menuButton" data-i18n-title="toggleDefaultDropdownsTitle" id="toggleDefaultDropdownMenus"><img class="buttonImg" src="images/dropdown.svg" alt="" /></button>
         </div>
 
         <div class="lineBreak"></div>
 
         <div class="evenSpacing">
-            <button class="menuButton" title="Toggle color contrast inspector" id="toggleContrastInspector"><img class="buttonImg" src="images/cursor.svg" alt="" /></button>
-            <button class="menuButton" title="Download SLA files" id="downloadSLAFiles"><img class="buttonImg" src="images/spreadsheet.svg" alt="" /></button>
+            <button class="menuButton" data-i18n-title="toggleContrastInspectorTitle" id="toggleContrastInspector"><img class="buttonImg" src="images/cursor.svg" alt="" /></button>
+            <button class="menuButton" data-i18n-title="downloadSLAFilesTitle" id="downloadSLAFiles"><img class="buttonImg" src="images/spreadsheet.svg" alt="" /></button>
         </div>
 
         <div class="lineBreak"></div>
     </div>
 
-    <script src="popup.js"></script>
+    <script src="localize.js" defer></script>
+    <script src="popup.js" defer></script>
 
 </body>
 

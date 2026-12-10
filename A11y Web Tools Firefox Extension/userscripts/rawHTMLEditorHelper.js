@@ -164,7 +164,7 @@
             modal.classList.add("a11y-web-tools-custom-prompt");
 
             const titleDiv = document.createElement("div");
-            titleDiv.innerHTML = "<b>Current image alt text:</b><br><br>";
+            titleDiv.innerHTML = `<b>${chrome.i18n.getMessage("customAltPromptCurrent")}</b><br><br>`;
             titleDiv.style.marginBottom = "12px";
             modal.appendChild(titleDiv);
 
@@ -178,9 +178,9 @@
             const altSpan = document.createElement("span");
             altSpan.style.marginBottom = "12px";
             if (alt === null) {
-                altSpan.textContent = "[Missing]";
+                altSpan.textContent = chrome.i18n.getMessage("customAltPromptMissing");
             } else if (alt == "") {
-                altSpan.textContent = "[Decorative]";
+                altSpan.textContent = chrome.i18n.getMessage("customAltPromptDecorative");
             } else {
                 altSpan.textContent = alt;
             }
@@ -230,7 +230,7 @@
             decorativeCheckbox.checked = alt === "";
 
             const decorativeText = document.createElement("span");
-            decorativeText.textContent = "Mark this image as decorative";
+            decorativeText.textContent = chrome.i18n.getMessage("customAltPromptMarkAsDecorative");
             decorativeText.style.display = "inline-flex";
             decorativeText.style.alignItems = "center";
             decorativeText.style.minHeight = "20px";
@@ -240,7 +240,7 @@
             modal.appendChild(decorativeLabel);
 
             const inputLabel = document.createElement("div");
-            inputLabel.innerHTML = "Type accessible alt text:";
+            inputLabel.innerHTML = chrome.i18n.getMessage("customAltPromptTypeAlt");
             inputLabel.style.margin = "12px 0 6px";
             modal.appendChild(inputLabel);
 
@@ -273,7 +273,7 @@
             }
 
             const confirmBtn = document.createElement("button");
-            confirmBtn.textContent = "Confirm";
+            confirmBtn.textContent = chrome.i18n.getMessage("customAltPromptConfirm");
             confirmBtn.style.fontWeight = "bold";
             confirmBtn.style.marginTop = "12px";
             confirmBtn.style.padding = "6px 12px";
@@ -283,12 +283,12 @@
                 if (input.value || decorativeCheckbox.checked) {
                     cleanup({ confirmed: true, decorative: decorativeCheckbox.checked, alt: input.value });
                 } else {
-                    popUp("Please enter alt text for the image or mark it as decorative");
+                    popUp(chrome.i18n.getMessage("customAltPromptError"));
                 }
             };
 
             const skipBtn = document.createElement("button");
-            skipBtn.textContent = "Skip";
+            skipBtn.textContent = chrome.i18n.getMessage("customAltPromptSkip");
             skipBtn.style.fontWeight = "bold";
             skipBtn.style.marginTop = "12px";
             skipBtn.style.padding = "6px 12px";
@@ -360,13 +360,13 @@
             modal.classList.add("a11y-web-tools-custom-prompt");
 
             const titleDiv = document.createElement("div");
-            titleDiv.innerHTML = "<b>Current iframe attributes:</b><br><br>";
+            titleDiv.innerHTML = `<b>${chrome.i18n.getMessage("customAriaPromptCurrent")}</b><br><br>`;
             titleDiv.style.marginBottom = "12px";
             modal.appendChild(titleDiv);
 
             const optionNames = ["aria-label", "aria-description", "title"];
             optionNames.forEach(name => {
-                const value = options[name] ?? "[Empty]";
+                const value = options[name] ?? chrome.i18n.getMessage("customAriaPromptEmpty");
                 const optionDiv = document.createElement("div");
                 optionDiv.style.marginBottom = "6px";
                 optionDiv.style.display = "flex";
@@ -379,7 +379,7 @@
                 nameSpan.textContent = `${name}: `;
                 const valueSpan = document.createElement("span");
                 valueSpan.textContent = value;
-                if (value && value !== "[Empty]") {
+                if (value && value !== chrome.i18n.getMessage("customAriaPromptEmpty")) {
                     valueSpan.style.fontWeight = "bold";
                 } else {
                     valueSpan.style.fontStyle = "italic";
@@ -391,7 +391,7 @@
 
                 const useBtn = document.createElement("button");
                 useBtn.textContent = "✅";
-                useBtn.disabled = !value || value === "[Empty]";
+                useBtn.disabled = !value || value === chrome.i18n.getMessage("customAriaPromptEmpty");
                 useBtn.onclick = () => {
                     input.value = value;
                     resizeInput();
@@ -418,7 +418,7 @@
             }
 
             const inputLabel = document.createElement("div");
-            inputLabel.innerHTML = "<br>Type accessible aria-label:";
+            inputLabel.innerHTML = `<br>${chrome.i18n.getMessage("customAriaPromptTypeAria")}`;
             inputLabel.style.margin = "12px 0 6px";
             modal.appendChild(inputLabel);
 
@@ -446,7 +446,7 @@
             input.addEventListener("input", resizeInput);
 
             const confirmBtn = document.createElement("button");
-            confirmBtn.textContent = "Confirm";
+            confirmBtn.textContent = chrome.i18n.getMessage("customAriaPromptConfirm");
             confirmBtn.style.fontWeight = "bold";
             confirmBtn.style.marginTop = "12px";
             confirmBtn.style.padding = "6px 12px";
@@ -456,12 +456,12 @@
                 if (input.value) {
                     cleanup({ confirmed: true, label: input.value });
                 } else {
-                    popUp("Please enter an aria-label for the iframe");
+                    popUp(chrome.i18n.getMessage("customAriaPromptError"));
                 }
             };
 
             const skipBtn = document.createElement("button");
-            skipBtn.textContent = "Skip";
+            skipBtn.textContent = chrome.i18n.getMessage("customAriaPromptSkip");
             skipBtn.style.fontWeight = "bold";
             skipBtn.style.marginTop = "12px";
             skipBtn.style.padding = "6px 12px";
@@ -558,10 +558,12 @@
     }
 
     async function altTextUpdate(textarea) {
+        const numberFormat = new Intl.NumberFormat(chrome.i18n.getUILanguage());
+
         const before = textarea.value;
         if (!before) return;
         if (getComputedStyle(textarea).display === 'none') {
-            popUp("Please switch to the raw HTML editor to use this feature");
+            popUp(chrome.i18n.getMessage("switchToHTMLNotification"));
             return;
         }
 
@@ -626,14 +628,16 @@
         textarea.value = newHTML;
         textarea.dispatchEvent(new Event("input", { bubbles: true }));
 
-        popUp(`Processed ${processed} image${processed === 1 ? "" : "s"}`);
+        popUp(chrome.i18n.getMessage("processedImages", numberFormat.format(processed)));
     }
 
     async function ariaLabelUpdate(textarea) {
+        const numberFormat = new Intl.NumberFormat(chrome.i18n.getUILanguage());
+
         const before = textarea.value;
         if (!before) return;
         if (getComputedStyle(textarea).display === 'none') {
-            popUp("Please switch to the raw HTML editor to use this feature");
+            popUp(chrome.i18n.getMessage("switchToHTMLNotification"));
             return;
         }
 
@@ -734,7 +738,7 @@
         textarea.value = newHTML;
         textarea.dispatchEvent(new Event("input", { bubbles: true }));
 
-        popUp(`Processed ${processed} iframe${processed === 1 ? "" : "s"}`);
+        popUp(chrome.i18n.getMessage("processedIframes", numberFormat.format(processed)));
     }
 
     function findRealSaveButton(textarea) {
@@ -839,7 +843,7 @@
 
         const searchInput = document.createElement("input");
         searchInput.type = "text";
-        searchInput.placeholder = "Find…";
+        searchInput.placeholder = chrome.i18n.getMessage("extraToolbarSearchPlaceholder");
         searchInput.style.width = "140px";
         searchInput.style.padding = "2px 4px";
         searchInput.style.margin = "0";
@@ -860,17 +864,20 @@
         nextBtn.type = "button";
         nextBtn.classList.add("helper-canvas-style-button");
 
+        const numberFormat = new Intl.NumberFormat(chrome.i18n.getUILanguage());
+        const zero = numberFormat.format(0);
+
         const counter = document.createElement("span");
-        counter.textContent = "0 / 0";
+        counter.textContent = `${zero} / ${zero}`;
 
         const altFixer = document.createElement("button");
-        altFixer.textContent = "Fix Alt Text";
+        altFixer.textContent = chrome.i18n.getMessage("extraToolbarAltButton");
         altFixer.type = "button";
         altFixer.classList.add("helper-canvas-style-button");
         altFixer.onclick = () => altTextUpdate(textarea);
 
         const ariaFixer = document.createElement("button");
-        ariaFixer.textContent = "Fix Aria-labels";
+        ariaFixer.textContent = chrome.i18n.getMessage("extraToolbarAriaButton");
         ariaFixer.type = "button";
         ariaFixer.classList.add("helper-canvas-style-button");
         ariaFixer.onclick = () => ariaLabelUpdate(textarea);
@@ -878,13 +885,13 @@
         const saveBtn = document.createElement("button");
         saveBtn.type = "button";
         saveBtn.classList.add("helper-save-btn", "helper-canvas-style-button");
-        saveBtn.textContent = "Save";
+        saveBtn.textContent = chrome.i18n.getMessage("extraToolbarSaveButton");
         saveBtn.addEventListener("click", () => {
             const realBtn = findRealSaveButton(textarea);
             if (realBtn) {
                 realBtn.click();
             } else {
-                popUp("No Canvas save button found");
+                popUp(chrome.i18n.getMessage("extraToolbarError"));
             }
         });
 
@@ -1069,8 +1076,8 @@
 
             overlaysScrollSync();
             counter.textContent = searchState.ranges.length
-                ? `${searchState.index + 1} / ${searchState.ranges.length}`
-            : "0 / 0";
+                ? `${numberFormat.format(searchState.index + 1)} / ${numberFormat.format(searchState.ranges.length)}`
+            : `${zero} / ${zero}`;
         }
 
         function overlaysScrollSync() {
@@ -1223,7 +1230,7 @@
                 if (realBtn) {
                     realBtn.click();
                 } else {
-                    popUp("No Canvas save button found");
+                    popUp(chrome.i18n.getMessage("extraToolbarError"));
                 }
 
             }

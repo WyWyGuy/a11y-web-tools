@@ -50,6 +50,10 @@ A custom AI model used to predict the language of given text.
 
 A local copy of the dictionary of English words used by the language tool.
 
+### `localize.js`
+
+Contains the `localize()` function used by many pages to import the used language.
+
 ### `product-description.txt`
 
 A copy of the product information for publishing on web stores.
@@ -111,6 +115,10 @@ Contains icons used in the extension as well as screenshots showing how it works
 ## `ort` Directory
 
 Contains files required for the extension to properly interact with ONNX models.
+
+## `_locales` Directory
+
+Each supported language in the extension contains a directory with a `messages.json` file containing all of the user-visible text in the extension.
 
 ## `node_modules` Directory
 

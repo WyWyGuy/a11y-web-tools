@@ -120,6 +120,7 @@
             const matchingSpans = Array.from(document.querySelectorAll('span.saved-filter__title')).filter(span => span.textContent.trim().includes(textMatch));
             if (matchingSpans.length > 0) {
                 for (const span of matchingSpans) {
+                    const filterName = span.textContent.trim();
                     const grandparent = span.parentElement?.parentElement;
                     if (grandparent && !grandparent.classList.contains("selected")) {
                         span.click();
@@ -133,7 +134,7 @@
                         moreOptionsBtn.click();
                     } else {
                         console.warn('A11y Web Tools: More Options button not found');
-                        failedDownloads.push(textMatch);
+                        failedDownloads.push(filterName);
                         continue;
                     }
                     await waitForTextMatch('span', 'Export');
@@ -148,7 +149,7 @@
                         exportSpan.dispatchEvent(mouseOverEvent);
                     } else {
                         console.warn('A11y Web Tools: "Export" span not found');
-                        failedDownloads.push(textMatch);
+                        failedDownloads.push(filterName);
                         continue;
                     }
                     await waitForTextMatch('span', 'to Excel');
@@ -158,7 +159,7 @@
                         toExcelSpan.click();
                     } else {
                         console.warn('A11y Web Tools: "to Excel" span not found');
-                        failedDownloads.push(textMatch);
+                        failedDownloads.push(filterName);
                         continue
                     }
                 }
@@ -171,7 +172,7 @@
             await sleep();
         }
         if (failedDownloads.length > 0) {
-            alert(`The following were not downloaded.\nPlease download these manually:\n\n${failedDownloads.map(s => s.replace(/^SLA - /, "")).join("\n")}`);
+            alert(chrome.i18n.getMessage("downloadSLAFailedMessage", failedDownloads.join("\n")));
         }
     }
 
