@@ -117,7 +117,7 @@
 
         const folderLink = document.createElement("a");
         folderLink.href = folderUrl;
-        folderLink.textContent = "📁 Open Folder";
+        folderLink.textContent = chrome.i18n.getMessage("filePathOpenFolder");
         folderLink.style.fontSize = "0.8em";
         folderLink.style.marginLeft = "0.5em";
         folderLink.target = "_blank";

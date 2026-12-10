@@ -14,23 +14,25 @@ async function buildSupportEmail() {
         platform: navigator.userAgentData?.platform || navigator.platform || "Unknown",
         ua: navigator.userAgent,
         url: tab?.url || "Unknown",
+        lang: chrome.i18n.getUILanguage(),
         timestamp: new Date().toISOString()
     };
 
     const rawBody = `
-Name: 
-Reason for Contact: 
-Additional Information:
+${chrome.i18n.getMessage("supportEmailName")}: 
+${chrome.i18n.getMessage("supportEmailReason")}: 
+${chrome.i18n.getMessage("supportEmailAdditional")}: 
 
 
 ---------------------------
-Diagnostics (please do not remove this section)
+${chrome.i18n.getMessage("supportEmailDiagnostics")}
 ---------------------------
 Browser: ${diagnostics.browser}
 Browser Version: ${diagnostics.version}
 Platform: ${diagnostics.platform}
-User Agent:${diagnostics.ua}
+User Agent: ${diagnostics.ua}
 Page URL: ${diagnostics.url}
+Language: ${diagnostics.lang}
 Timestamp: ${diagnostics.timestamp}
 `.trim();
 
@@ -38,6 +40,8 @@ Timestamp: ${diagnostics.timestamp}
     const subject = encodeURIComponent("A11y Web Tools Support");
     return `mailto:wywyguychromeextensions@gmail.com?subject=${subject}&body=${body}`;
 }
+
+
 
 document.addEventListener("DOMContentLoaded", async () => {
     try {
@@ -58,24 +62,26 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         await new Promise(resolve => setTimeout(resolve, 250));
 
+        const isMac = navigator.userAgentData?.platform === 'macOS' || navigator.userAgent.includes('Mac') || navigator.platform?.includes('Mac');
+        const modifierKey = isMac ? 'Cmd' : 'Ctrl';
+        const altKey = isMac ? 'Opt' : 'Alt';
+        const version = chrome.runtime.getManifest().version;
+
+        localize(document, { altKey, modifierKey, version });
+
         // Lock the body height to ensure additional content in scrolled portion
         document.body.style.maxHeight = document.body.scrollHeight + 'px';
 
         // Add additional scrollable content
         const container = document.createElement("div");
-        const isMac = navigator.userAgentData?.platform === 'macOS' || navigator.userAgent.includes('Mac') || navigator.platform?.includes('Mac');
-        const modifierKey = isMac ? 'Cmd' : 'Ctrl';
-        const altKey = isMac ? 'Opt' : 'Alt';
         container.innerHTML = `
             <div id="settingsControls">
                 <hr class="separator" />
 
-                <h2 class="subTitle">Settings</h2>
+                <h2 class="subTitle" data-i18n="settingsSubtitle"></h2>
 
                 <div class="grid">
-                    <div class="settingLabel">
-                        Run Enabled Tools on <strong>All</strong> Pages
-                    </div>
+                    <div class="settingLabel" data-i18n-bold="alwaysRunSetting"></div>
                     <div>
                         <label class="toggleLabel">
                             <input type="checkbox" id="toggleAlwaysRun" />
@@ -83,9 +89,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                         </label>
                     </div>
 
-                    <div class="settingLabel">
-                        Enable Numpad + / - Hotkeys for A11y Tools
-                    </div>
+                    <div class="settingLabel" data-i18n="a11yHotkeySetting"></div>
                     <div>
                         <label class="toggleLabel">
                             <input type="checkbox" id="toggleA11yHotkeys" />
@@ -93,9 +97,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                         </label>
                     </div>
 
-                    <div class="settingLabel">
-                        Enable ${altKey} + &darr; / &uarr; to Expand/Collapse Dropdowns
-                    </div>
+                    <div class="settingLabel" data-i18n-altKey="dropdownHotkeySetting"></div>
                     <div>
                         <label class="toggleLabel">
                             <input type="checkbox" id="toggleDropdownHotkeys" />
@@ -103,9 +105,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                         </label>
                     </div>
 
-                    <div class="settingLabel">
-                        Enable Raw HTML Editor Highlights
-                    </div>
+                    <div class="settingLabel" data-i18n="highlightsSetting"></div>
                     <div>
                         <label class="toggleLabel">
                             <input type="checkbox" id="toggleEditorHighlights" />
@@ -113,9 +113,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                         </label>
                     </div>
 
-                    <div class="settingLabel">
-                        Enable Additional Raw Editor Toolbar
-                    </div>
+                    <div class="settingLabel" data-i18n="editorHelpsSetting"></div>
                     <div>
                         <label class="toggleLabel">
                             <input type="checkbox" id="toggleExtraEditorHelps" />
@@ -123,9 +121,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                         </label>
                     </div>
 
-                    <div class="settingLabel">
-                        Expand Canvas Edit Pages by Default
-                    </div>
+                    <div class="settingLabel" data-i18n="expandEditorSetting"></div>
                     <div>
                         <label class="toggleLabel">
                             <input type="checkbox" id="toggleExpandEditBoxes" />
@@ -133,9 +129,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                         </label>
                     </div>
 
-                    <div class="settingLabel">
-                        Highlight Table Headers
-                    </div>
+                    <div class="settingLabel" data-i18n="tableHeaderSetting"></div>
                     <div>
                         <label class="toggleLabel">
                             <input type="checkbox" id="toggleTableHeaders" />
@@ -143,9 +137,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                         </label>
                     </div>
                     
-                    <div class="settingLabel">
-                        Enable Counting Canvas Modules
-                    </div>
+                    <div class="settingLabel" data-i18n="moduleCountingSetting"></div>
                     <div>
                         <label class="toggleLabel">
                             <input type="checkbox" id="toggleCountModules" />
@@ -153,20 +145,15 @@ document.addEventListener("DOMContentLoaded", async () => {
                         </label>
                     </div>
 
-                    <div class="settingLabel">
-                        Enable Canvas File Paths on Hover
-                    </div>
+                    <div class="settingLabel" data-i18n="canvasFilePathSetting"></div>
                     <div>
                         <label class="toggleLabel">
                             <input type="checkbox" id="toggleCanvasFilePath" />
                             <span class="toggle"></span>
                         </label>
                     </div>
-
                     
-                    <div class="settingLabel">
-                        Enable ${modifierKey} + Q for H5P Language Replacement
-                    </div>
+                    <div class="settingLabel" data-i18n-modKey="h5pHotkeySetting"></div>
                     <div>
                         <label class="toggleLabel">
                             <input type="checkbox" id="toggleH5PHotkeys" />
@@ -174,9 +161,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                         </label>
                     </div>
 
-                    <div class="settingLabel">
-                        Current H5P Language:
-                    </div>
+                    <div class="settingLabel" data-i18n="currentH5PLanguageSetting"></div>
                     <div>
                         <input type="text" class="h5pInput" id="changeH5PLanguage" />
                     </div>
@@ -186,12 +171,13 @@ document.addEventListener("DOMContentLoaded", async () => {
                 <hr class="separator" />
 
                 <div class="footer">
-                    <div class="footer"><i><a class="supportLink" title="Learn how to use A11y Web Tools" href="help.html" target="_blank">How to Use</a>&nbsp&nbsp&nbsp|&nbsp&nbsp&nbsp<a class="supportLink" title="Contact Wyatt Nilsson" href="#" id="supportLink">Contact</a></i></div>
-                    <div><i>Version ${chrome.runtime.getManifest().version} &middot; &copy; 2026 Wyatt Nilsson</i></div>
+                    <div class="footer"><i><a class="supportLink" data-i18n-title="howToTitle" data-i18n="howToLinkText" href="help.html" target="_blank"></a>&nbsp&nbsp&nbsp|&nbsp&nbsp&nbsp<a class="supportLink" data-i18n-title="contactTitle" data-i18n="contactLinkText" href="#" id="supportLink"></a></i></div>
+                    <div><i data-i18n-version="versionCopyright"></i></div>
                 </div>
             </div>
         `;
 
+        localize(container, { altKey, modifierKey, version });
         document.body.appendChild(container);
         document.getElementById("supportLink").addEventListener("click", async () => {
             window.location.href = await buildSupportEmail();

@@ -239,7 +239,7 @@ async function ensureOffscreenDocument() {
     await chrome.offscreen.createDocument({
         url: "offscreen.html",
         reasons: ["WORKERS"],
-        justification: "Run the ONNX language model"
+        justification: chrome.i18n.getMessage("offscreenJustification")
     });
 }
 ensureOffscreenDocument().catch(error => {
@@ -919,7 +919,7 @@ async function handleDownloadSLAFiles() {
         if (USERSCRIPTS.find(script => script.file === "userscripts/downloadSLASpreadsheets.js")?.matches(currentUrl)) {
             await chrome.tabs.sendMessage(tab.id, { action: "downloadSLAFiles" });
         } else {
-            await chrome.tabs.sendMessage(tab.id, { action: "createAlert", value: "Please navigate to Teamwork to run this tool." });
+            await chrome.tabs.sendMessage(tab.id, { action: "createAlert", value: chrome.i18n.getMessage("downloadSLAError") });
         }
     } catch (error) {
         console.warn("Unable to download SLA files on current page:", error);

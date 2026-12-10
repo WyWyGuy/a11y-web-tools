@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
   "name": "A11y Web Tools",
-  "version": "2.3.2",
+  "version": "2.4.0",
+  "default_locale": "en",
   "description": "Several tools for identifying and fixing web accessibility errors efficiently.",
   "permissions": [
     "tabs",

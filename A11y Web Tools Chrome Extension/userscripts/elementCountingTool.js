@@ -209,9 +209,9 @@
 
     // --- Menu labels ---
     const elementLabels = {
-        "table": "Table",
-        "iframe" : "iFrame",
-        "p" : "Paragraph"
+        "table": chrome.i18n.getMessage("countingToolTable"),
+        "iframe" : chrome.i18n.getMessage("countingToolIframe"),
+        "p" : chrome.i18n.getMessage("countingToolParagraph")
     };
 
     chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
@@ -232,7 +232,7 @@
         }
     });
 
-    // Rebounced scanner for any page changes (like dropdowns) to force update
+    // Debounced scanner for any page changes (like dropdowns) to force update
     let resizeTimeout;
     const ro = new ResizeObserver(() => {
         clearTimeout(resizeTimeout);

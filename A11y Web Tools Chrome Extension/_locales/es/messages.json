@@ -1,0 +1,1106 @@
+{
+    "mainTitleText": {
+        "message": "A11y Web Tools",
+        "description": "The extension title name on the popup"
+    },
+    "activateAllTitle": {
+        "message": "Activar todas las herramientas de accesibilidad",
+        "description": "Title attribute for the button to activate all a11y web tools"
+    },
+    "deactivateAllTitle": {
+        "message": "Desactivar todas las herramientas de accesibilidad",
+        "description": "Title attribute for the button to deactivate all a11y web tools"
+    },
+    "toggleImageTitle": {
+        "message": "Activar o desactivar las superposiciones de imágenes",
+        "description": "Title attribute for the button to toggle image overlays"
+    },
+    "toggleIframeTitle": {
+        "message": "Activar o desactivar las superposiciones de iframes",
+        "description": "Title attribute for the button to toggle iframe overlays"
+    },
+    "toggleHeadingTitle": {
+        "message": "Activar o desactivar las superposiciones de encabezados",
+        "description": "Title attribute for the button to toggle heading overlays"
+    },
+    "toggleTableTitle": {
+        "message": "Activar o desactivar las superposiciones que señalan problemas en las tablas",
+        "description": "Title attribute for the button to toggle table issue overlays"
+    },
+    "toggleContrastTitle": {
+        "message": "Activar o desactivar el resaltado de problemas de contraste",
+        "description": "Title attribute for the button to toggle color contrast issue highlights"
+    },
+    "toggleLangTitle": {
+        "message": "Activar o desactivar el resaltado de posibles problemas con el atributo lang",
+        "description": "Title attribute for the button to toggle lang tag issue highlights"
+    },
+    "countElementsSubtitle": {
+        "message": "Contar elementos",
+        "description": "The subtitle on the popup above the tools for counting the number of elements on a page"
+    },
+    "toggleTableCountingTitle": {
+        "message": "Activar o desactivar las superposiciones para contar las tablas",
+        "description": "Title attribute for the button to toggle table counting overlays"
+    },
+    "toggleIframeCountingTitle": {
+        "message": "Activar o desactivar las superposiciones para contar los iframes",
+        "description": "Title attribute for the button to toggle iframe counting overlays"
+    },
+    "toggleParagraphCountingTitle": {
+        "message": "Activar o desactivar las superposiciones para contar los párrafos",
+        "description": "Title attribute for the button to toggle paragraph counting overlays"
+    },
+    "toggleRawEditorTitle": {
+        "message": "Utilizar el editor de HTML sin formato por defecto",
+        "description": "Title attribute for the button to toggle defaulting to the raw HTML editor in Canvas"
+    },
+    "toggleDefaultDropdownsTitle": {
+        "message": "Abrir los menús desplegables por defecto",
+        "description": "Title attribute for the button to toggle automatically opening dropdown menus in Canvas"
+    },
+    "toggleContrastInspectorTitle": {
+        "message": "Activar o desactivar el inspector de contraste de color",
+        "description": "Title attribute for the button to toggle the color contrast inspector tool"
+    },
+    "downloadSLAFilesTitle": {
+        "message": "Descargar los archivos de SLA",
+        "description": "Title attribute for the button to download SLA files from Teamwork"
+    },
+
+
+
+    "supportEmailName": {
+        "message": "Nombre",
+        "description": "Text in the generated support email before a colon indicating the user's name"
+    },
+    "supportEmailReason": {
+        "message": "Motivo del contacto",
+        "description": "Text in the generated support email before a colon indicating the reason for the email"
+    },
+    "supportEmailAdditional": {
+        "message": "Información adicional",
+        "description": "Text in the generated support email before a colon indicating any additional information to include"
+    },
+    "supportEmailDiagnostics": {
+        "message": "Información de diagnóstico (no elimine esta sección)",
+        "description": "Support email header above diagnostic information. Asks the sender to not remove it"
+    },
+    "settingsSubtitle": {
+        "message": "Ajustes",
+        "description": "The subtitle on the popup above the settings"
+    },
+    "alwaysRunSetting": {
+        "message": "Ejecutar las herramientas habilitadas en $BOLD_START$todas$BOLD_END$ las páginas",
+        "description": "Setting label for enabling tools to run on all pages. Bold markers indicate where to add <strong> tags",
+        "placeholders": {
+            "BOLD_START": {
+                "content": "$1",
+                "example": "<strong>"
+            },
+            "BOLD_END": {
+                "content": "$2",
+                "example": "</strong>"
+            }
+        }
+    },
+    "a11yHotkeySetting": {
+        "message": "Habilitar los atajos + / - del teclado numérico para las herramientas de accesibilidad",
+        "description": "Setting label for enabling numpad hotkeys to activate and deactivate tools"
+    },
+    "dropdownHotkeySetting": {
+        "message": "Habilitar $ALT_KEY$ + ↓ / ↑ para expandir/contraer los menús desplegables",
+        "description": "Setting label for enabling hotkeys to expand and collapse dropdowns. Alt key marker indicates where to insert the user's alt key",
+        "placeholders": {
+            "ALT_KEY": {
+                "content": "$1",
+                "example": "Alt"
+            }
+        }
+    },
+    "highlightsSetting": {
+        "message": "Habilitar el resaltado en el editor de HTML sin formato",
+        "description": "Setting label for enabling raw HTML editor highlights in Canvas"
+    },
+    "editorHelpsSetting": {
+        "message": "Habilitar la barra de herramientas adicional del editor de HTML sin formato",
+        "description": "Setting label for enabling the additional toolbar on Canvas edit pages"
+    },
+    "expandEditorSetting": {
+        "message": "Expandir los editores de Canvas por defecto",
+        "description": "Setting label for automatically expanding Canvas editors"
+    },
+    "tableHeaderSetting": {
+        "message": "Resaltar los encabezados de tablas",
+        "description": "Setting label for highlighting table headers"
+    },
+    "moduleCountingSetting": {
+        "message": "Habilitar el conteo de módulos de Canvas",
+        "description": "Setting label for enabling Canvas module counting"
+    },
+    "canvasFilePathSetting": {
+        "message": "Mostrar las rutas de los archivos de Canvas al pasar el cursor",
+        "description": "Setting label for enabling Canvas file paths"
+    },
+    "h5pHotkeySetting": {
+        "message": "Habilitar $MOD_KEY$ + Q para aplicar el idioma seleccionado en H5P",
+        "description": "Setting label for enabling hotkeys to replace language within H5P activities. Mod key marker indicates where to insert the user's modifier key",
+        "placeholders": {
+            "MOD_KEY": {
+                "content": "$1",
+                "example": "Ctrl"
+            }
+        }
+    },
+    "currentH5PLanguageSetting": {
+        "message": "Idioma que se aplicará en H5P:",
+        "description": "Setting label preceding a textbox that indicates the currently selected language to replace within H5Ps"
+    },
+    "howToTitle": {
+        "message": "Cómo usar A11y Web Tools",
+        "description": "Title attribute for the link leading to the 'how to use' page"
+    },
+    "howToLinkText": {
+        "message": "Cómo usar",
+        "description": "The actual text in the link leading to the 'how to use' page"
+    },
+    "contactTitle": {
+        "message": "Contactar al desarrollador",
+        "description": "Title attribute for the link to send a support email to the developer"
+    },
+    "contactLinkText": {
+        "message": "Contactar",
+        "description": "The actual text in the link to send a support email to the developer"
+    },
+    "versionCopyright": {
+        "message": "Versión $VERSION$ · © 2026 Wyatt Nilsson",
+        "description": "The version number and copyright information of the extension. The version marker indicates where the current version number will go",
+        "placeholders": {
+            "VERSION": {
+                "content": "$1",
+                "example": "2.3.3"
+            }
+        }
+    },
+
+
+
+    "moduleToolLabel": {
+        "message": "Module $COUNT$",
+        "description": "The module counting tool's label for each module. Placeholder indicates which module it is",
+        "placeholders": {
+            "COUNT": {
+                "content": "$1",
+                "example": "1"
+            }
+        }
+    },
+    "moduleToolOpenAll": {
+        "message": "Open all pages",
+        "description": "Button text for the module counting tool, which indicates to the user that it opens all pages in that module"
+    },
+
+
+
+    "countingToolTable": {
+        "message": "Table",
+        "description": "The prepended label for the counting tool. Appears with a number after it, such as 'Table 1'"
+    },
+    "countingToolIframe": {
+        "message": "Iframe",
+        "description": "The prepended label for the counting tool. Appears with a number after it, such as 'Iframe 1'"
+    },
+    "countingToolParagraph": {
+        "message": "Paragraph",
+        "description": "The prepended label for the counting tool. Appears with a number after it, such as 'Paragraph 1'"
+    },
+
+
+
+    "downloadSLAFailedMessage": {
+        "message": "The following were not downloaded.\nPlease download these manually:\n\n$FILES$",
+        "description": "Alert message from the SLA downloading tool that notifies the user which files failed to download. The placeholder shows which filters failed to download",
+        "placeholders": {
+            "FILES": {
+                "content": "$1",
+                "example": "SLA Filter 1\nSLA Filter 2"
+            }
+        }
+    },
+
+
+
+    "filePathOpenFolder": {
+        "message": "📁 Open Folder",
+        "description": "The link text shown that leads to the folder where that Canvas file is stored"
+    },
+
+
+
+    "contrastPassMessage": {
+        "message": "✅ Pass",
+        "description": "The message that appears on the contrast inspector when contrast passes"
+    },
+    "contrastFailMessage": {
+        "message": "❌ Fail",
+        "description": "The message that appears on the contrast inspector when contrast fails"
+    },
+    "contrastLargeText": {
+        "message": "(large text)",
+        "description": "An appended message to the contrast inspector when inspecting large text"
+    },
+    "contrastTextTitle": {
+        "message": "Text:",
+        "description": "The preceding text to the contrast inspector's hex code. For example, 'Text: #000000'"
+    },
+    "contrastInspectorClick": {
+        "message": "Click to copy",
+        "description": "The contrast inspector's note to copy the hex code by clicking"
+    },
+    "contrastBackgroundTitle": {
+        "message": "Background:",
+        "description": "The preceding text to the contrast inspector's background hex code. For example, 'Background: #FFFFFF'"
+    },
+    "contrastInspectorRightClick": {
+        "message": "Right-Click to copy",
+        "description": "The contrast inspector's note to copy the hex code by right-clicking"
+    },
+    "contrastRatioTitle": {
+        "message": "Contrast Ratio:",
+        "description": "The preceding text to the contrast inspector's contrast ratio. For example, 'Contrast Ratio: 12.58'"
+    },
+
+
+
+    "offscreenJustification": {
+        "message": "Run the ONNX language model",
+        "description": "The justification reasoning for creating an offscreen page, which is to run the extension's language model"
+    },
+    "downloadSLAError": {
+        "message": "Please navigate to Teamwork to run this tool.",
+        "description": "The popup message to appear when the user attempts to run the SLA download tool on the wrong page"
+    },
+
+
+
+    "customAltPromptCurrent": {
+        "message": "Current image alt text:",
+        "description": "The preceding text for the alt text updater's popup, indicating to the user what an image's current alt text is"
+    },
+    "customAltPromptMissing": {
+        "message": "[Missing]",
+        "description": "The text that will show in the alt text updater's popup when an image is missing alt text"
+    },
+    "customAltPromptDecorative": {
+        "message": "[Decorative]",
+        "description": "The text that will show in the alt text updater's popup when an image is marked as decorative"
+    },
+    "customAltPromptMarkAsDecorative": {
+        "message": "Mark this image as decorative",
+        "description": "The text that follows a checkbox in the alt text updater, indicating to the user that the checkbox will mark the image as decorative"
+    },
+    "customAltPromptTypeAlt": {
+        "message": "Type accessible alt text:",
+        "description": "The text above an input box in the alt text updater's popup, indicating for the user to input accessible alt text for the image"
+    },
+    "customAltPromptConfirm": {
+        "message": "Confirm",
+        "description": "The text on a button for the alt text updater's popup that saves the chosen attributes for the image"
+    },
+    "customAltPromptError": {
+        "message": "Please enter alt text for the image or mark it as decorative",
+        "description": "The notification text when a user tries to confirm attributes on the alt text updater, but the image has no alt text and isn't marked as decorative"
+    },
+    "customAltPromptSkip": {
+        "message": "Skip",
+        "description": "The text on a button for the alt text updater's popup that skips over the current image without making any changes to it"
+    },
+    "customAriaPromptCurrent": {
+        "message": "Current iframe attributes:",
+        "description": "The preceding text for the aria-label updater's popup, indicating to the user what an iframe's current attributes are"
+    },
+    "customAriaPromptEmpty": {
+        "message": "[Empty]",
+        "description": "The text that will show in the aria-label updater's popup when an iframe's attribute is empty"
+    },
+    "customAriaPromptTypeAria": {
+        "message": "Type accessible aria-label:",
+        "description": "The text above an input box in the aria-label updater's popup, indicating for the user to input an accessible aria-label for the iframe"
+    },
+    "customAriaPromptConfirm": {
+        "message": "Confirm",
+        "description": "The text on a button for the aria-label updater's popup that saves the chosen aria-label for the iframe"
+    },
+    "customAriaPromptError": {
+        "message": "Please enter an aria-label for the iframe",
+        "description": "The notification text when a user tries to confirm on the aria-label updater, but hasn't provided an aria-label"
+    },
+    "customAriaPromptSkip": {
+        "message": "Skip",
+        "description": "The text on a button for the aria-label updater's popup that skips over the current iframe without making any changes to it"
+    },
+    "switchToHTMLNotification": {
+        "message": "Please switch to the raw HTML editor to use this feature",
+        "description": "The notification text for when a user tries to activate the alt text updater or aria-label updater when not in the Canvas raw HTML editor"
+    },
+    "processedImages": {
+        "message": "Images processed: $COUNT$",
+        "description": "The notification text for how many images were updated after running the alt text updater. The placeholder is the number",
+        "placeholders": {
+            "COUNT": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "processedIframes": {
+        "message": "Iframes processed: $COUNT$",
+        "description": "The notification text for how many iframes were updated after running the aria-label updater. The placeholder is the number",
+        "placeholders": {
+            "COUNT": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "extraToolbarSearchPlaceholder": {
+        "message": "Find…",
+        "description": "The placeholder text within the extra HTML editor's search bar"
+    },
+    "extraToolbarAltButton": {
+        "message": "Fix Alt Text",
+        "description": "The text on the extra HTML editor's button to activate the alt text updater"
+    },
+    "extraToolbarAriaButton": {
+        "message": "Fix Aria-labels",
+        "description": "The text on the extra HTML editor's button to activate the aria-label updater"
+    },
+    "extraToolbarSaveButton": {
+        "message": "Save",
+        "description": "The text on the extra HTML editor's button to save the current Canvas page"
+    },
+    "extraToolbarError": {
+        "message": "No Canvas save button found",
+        "description": "The notification text for when the user tries to save a Canvas page, but the extension can't find a save button on Canvas"
+    },
+
+
+
+    "a11yAltMissing": {
+        "message": "[Missing]",
+        "description": "The text that will show up in red on the a11y image tool if an image is missing alt text"
+    },
+    "a11yAltDecorative": {
+        "message": "[Decorative]",
+        "description": "The text that will show up on the a11y image tool if an image is marked as decorative"
+    },
+    "a11yAltCurrent": {
+        "message": "Alt Text: $CURRENT$",
+        "description": "The a11y image tool's text showing an image's current alt text. The placeholder shows where the current alt text will go",
+        "placeholders": {
+            "CURRENT": {
+                "content": "$1",
+                "example": "An image of an orange cat lying in the sun"
+            }
+        }
+    },
+    "a11yIframeEmpty": {
+        "message": "[Empty]",
+        "description": "The text that will show up on the a11y iframe tool when an attribute is intentionally empty"
+    },
+    "a11yIframeMissing": {
+        "message": "[Missing]",
+        "description": "The text that will show up on the a11y iframe tool when an attribute is missing"
+    },
+    "a11yIframeUsesLabelledBy": {
+        "message": "(uses labelledby)",
+        "description": "Text appended to the aria-label of the a11y iframe tool when the attribute uses 'aria-labelledby'"
+    },
+    "a11yIframeUsesDescribedBy": {
+        "message": "(uses describedby)",
+        "description": "Text appended to the aria-description of the a11y iframe tool when the attribute uses 'aria-describedby'"
+    },
+    "a11yContrastFailsMessage": {
+        "message": "$COLOR$ on $BACKGROUND$ fails color contrast.",
+        "description": "Message in the a11y contrast tool's popup that says that the current color contrast fails. Placeholders are for the current text color and current background color",
+        "placeholders": {
+            "COLOR": {
+                "content": "$1",
+                "example": "#FBEEB8"
+            },
+            "BACKGROUND": {
+                "content": "$2",
+                "example": "#FFFFFF"
+            }
+        }
+    },
+    "a11yContrastFailsRatio": {
+        "message": "($RATIO$:1, $THRESHOLD$:1 required)",
+        "description": "Message in the a11y contrast tool's popup that says the current contrast ratio for flagged text. Placeholders are for the current contrast ratio and the required contrast ratio",
+        "placeholders": {
+            "RATIO": {
+                "content": "$1",
+                "example": "1.17"
+            },
+            "THRESHOLD": {
+                "content": "$2",
+                "example": "4.50"
+            }
+        }
+    },
+    "a11yContrastSuggestText": {
+        "message": "Change the text to $COLOR$.",
+        "description": "Message in the a11y contrast tool's popup that shows a suggested fix by changing the text color. Placeholder is for the suggested text color",
+        "placeholders": {
+            "COLOR": {
+                "content": "$1",
+                "example": "#8E7408"
+            }
+        }
+    },
+    "a11yContrastClickCopy": {
+        "message": "(Shift + click to copy hex code)",
+        "description": "Message after the suggested text color change in the a11y contrast tool's popup. It instructs the user how to copy the suggested color"
+    },
+    "a11yContrastSuggestBackground": {
+        "message": "Or change the background to $COLOR$.",
+        "description": "Message in the a11y contrast tool's popup that shows a suggested fix by changing the background color. Placeholder is for the suggested background color",
+        "placeholders": {
+            "COLOR": {
+                "content": "$1",
+                "example": "#6C6C6C"
+            }
+        }
+    },
+    "a11yContrastRightClickCopy": {
+        "message": "(Shift + right-click to copy hex code)",
+        "description": "Message after the suggested background color change in the a11y tool's popup. It instructs the user how to copy the suggested color"
+    },
+    "a11yLangUnknownLanguage": {
+        "message": "unknown",
+        "description": "The language identification from the extension's language model when it isn't certain what language it is. It is intentionally uncapitalized"
+    },
+    "a11yLangDeclared": {
+        "message": "Declared Language: $DECLARED$",
+        "description": "The a11y lang tool's popup text that shows what language is currently declared for flagged text",
+        "placeholders": {
+            "DECLARED": {
+                "content": "$1",
+                "example": "en"
+            }
+        }
+    },
+    "a11yLangDetected": {
+        "message": "Detected Language: $DETECTED$",
+        "description": "The a11y lang tool's popup text that shows what language is detected for flagged text",
+        "placeholders": {
+            "DETECTED": {
+                "content": "$1",
+                "example": "fr or non-English"
+            }
+        }
+    },
+    "a11yLangConfidence": {
+        "message": "Confidence: $CONFIDENCE$",
+        "description": "The a11y lang tool's popup text that shows how confident it is in flagging the text",
+        "placeholders": {
+            "CONFIDENCE": {
+                "content": "$1",
+                "example": "98.28% or Unknown"
+            }
+        }
+    },
+    "a11yLangNonEnglish": {
+        "message": "non-English",
+        "description": "The display language for text detected as non-English, but uncertain as to what language it actually is"
+    },
+    "a11yLangUnknownConfidence": {
+        "message": "Unknown",
+        "description": "The displayed confidence level when the extension detects an issue with text, but isn't able to rely on the language model"
+    },
+    "a11yTableHeadersMissing": {
+        "message": "Table does not contain any &lt;th&gt; header cells",
+        "description": "An error for the a11y table tool when the table has no header cells. '&lt;th&gt;' renders as <th>"
+    },
+    "a11yTableRowSpan": {
+        "message": "Column $COLUMN$ has a cell spanning $SPANNING$ rows",
+        "description": "An error for the a11y table tool when a cell spans multiple rows. Placeholders indicate which column and how many rows",
+        "placeholders": {
+            "COLUMN": {
+                "content": "$1",
+                "example": "1"
+            },
+            "SPANNING": {
+                "content": "$2",
+                "example": "2"
+            }
+        }
+    },
+    "a11yTableColSpan": {
+        "message": "Row $ROW$ has a cell spanning $SPANNING$ columns",
+        "description": "An error for the a11y table tool when a cell spans multiple columns. Placeholders indicate which row and how many columns",
+        "placeholders": {
+            "ROW": {
+                "content": "$1",
+                "example": "1"
+            },
+            "SPANNING": {
+                "content": "$2",
+                "example": "2"
+            }
+        }
+    },
+    "a11yTableScopeMissing": {
+        "message": "Header cell in row $ROW$ is missing a scope attribute",
+        "description": "An error for the a11y table tool when a header cell is missing a scope attribute. Placeholder indicates which row it's on",
+        "placeholders": {
+            "ROW": {
+                "content": "$1",
+                "example": "1"
+            }
+        }
+    },
+
+
+    
+    "helpPageTitle": {
+        "message": "A11y Web Tools—Help",
+        "description": "The help page's page title"
+    },
+    "helpMainTitle": {
+        "message": "A11y Web Tools",
+        "description": "The help page's main title with the name of the extension"
+    },
+    "helpPurposeTitle": {
+        "message": "Purpose",
+        "description": "The help page's subheading for the purpose of the extension"
+    },
+    "helpPurposeParagraph": {
+        "message": "A11y Web Tools is an extension that helps you create and inspect websites and applications to make them accessible. It was designed primarily for use with the Canvas LMS, but works on any website. A11y Web Tools is intended to assist with accessibility testing, not replace manual review or other accessibility testing methods.",
+        "description": "The help page's paragraph explaining the purpose of the extension"
+    },
+    "helpToolDescriptionsTitle": {
+        "message": "Tool Descriptions",
+        "description": "The help page's subheading for descriptions of each tool"
+    },
+    "helpActivateDeactivateAll": {
+        "message": "Activate All / Deactivate All",
+        "description": "The help page's tool heading for the buttons that activate and deactivate all tools"
+    },
+    "helpActivateDeactivateAllParagraph": {
+        "message": "These buttons toggle all primary A11y Web Tools (the six tools beneath it) at once. Your preferences are saved and automatically applied when used on a Canvas page.",
+        "description": "The help page's paragraph explaining how the activate all and deactivate all buttons work"
+    },
+    "helpImageTool": {
+        "message": "Image Overlays",
+        "description": "The help page's tool heading for the image tool"
+    },
+    "helpImageToolParagraph": {
+        "message": "Adds overlays around images that display alt text, indicate decorative images, or show a warning when alt text is missing.",
+        "description": "The help page's paragraph explaining how the image tool works"
+    },
+    "helpIframeTool": {
+        "message": "Iframe Overlays",
+        "description": "The help page's tool heading for the iframe tool"
+    },
+    "helpIframeToolParagraph": {
+        "message": "Adds overlays around iframes that display attributes such as $CODE_START$aria-label$CODE_END$, $CODE_START$aria-description$CODE_END$, and $CODE_START$title$CODE_END$, or indicate when they are missing. Emoji icons show which attributes a typical screen reader would announce. Red labels indicate attributes that may need to be fixed.",
+        "description": "The help page's paragraph explaining how the iframe tool works. Placeholders indicate where to add <code> tags",
+        "placeholders": {
+            "CODE_START": {
+                "content": "$1",
+                "example": "<code>"
+            },
+            "CODE_END": {
+                "content": "$2",
+                "example": "</code>"
+            }
+        }
+    },
+    "helpHeadingTool": {
+        "message": "Heading Overlays",
+        "description": "The help page's tool heading for the heading tool"
+    },
+    "helpHeadingToolParagraph": {
+        "message": "Adds overlays that label headings with their level ($CODE_START$&lt;h1&gt;$CODE_END$, $CODE_START$&lt;h2&gt;$CODE_END$, etc.). This is useful for identifying whether headings are ordered properly.",
+        "description": "The help page's paragraph explaining how the heading tool works. Placeholders indicate where to add <code> tags",
+        "placeholders": {
+            "CODE_START": {
+                "content": "$1",
+                "example": "<code>"
+            },
+            "CODE_END": {
+                "content": "$2",
+                "example": "</code>"
+            }
+        }
+    },
+    "helpTableTool": {
+        "message": "Table Overlays",
+        "description": "The help page's tool heading for the table tool"
+    },
+    "helpTableToolParagraph": {
+        "message": "Adds overlays only to tables that have potential issues (for example, missing $CODE_START$scope$CODE_END$ attributes, missing header cells, or the use of merged cells). Additional settings can also enable highlighting table header cells for all tables.",
+        "description": "The help page's paragraph explaining how the table tool works. Placeholders indicate where to add <code> tags",
+        "placeholders": {
+            "CODE_START": {
+                "content": "$1",
+                "example": "<code>"
+            },
+            "CODE_END": {
+                "content": "$2",
+                "example": "</code>"
+            }
+        }
+    },
+    "helpContrastTool": {
+        "message": "Contrast Highlighting",
+        "description": "The help page's tool heading for the contrast tool"
+    },
+    "helpContrastToolParagraph": {
+        "message": "Highlights text that fails WCAG color-contrast requirements. The analysis accounts for text size, text color, and background color. Hovering over the highlighted text shows recommended changes to either the text color or background color to satisfy color contrast requirements. While hovering, $CODE_START$Shift + left-click$CODE_END$ to copy the hex code for the recommended text color or $CODE_START$Shift + right-click$CODE_END$ to copy the hex code for the recommended background color.",
+        "description": "The help page's paragraph explaining how the contrast tool works. Placeholders indicate where to add <code> tags",
+        "placeholders": {
+            "CODE_START": {
+                "content": "$1",
+                "example": "<code>"
+            },
+            "CODE_END": {
+                "content": "$2",
+                "example": "</code>"
+            }
+        }
+    },
+    "helpLangTool": {
+        "message": "Language Highlighting",
+        "description": "The help page's tool heading for the language tool"
+    },
+    "helpLangToolParagraph": {
+        "message": "Highlights text that may require a change to the $CODE_START$lang$CODE_END$ attribute. This uses a combination of a local AI language prediction model and a large dictionary of English words. The tool tries to determine the language of the text and compares it with the $CODE_START$lang$CODE_END$ attribute it has. If they don't match, the text is flagged as a potential error. Neither the dictionary nor the AI model are perfect, so false positives can occur.",
+        "description": "The help page's paragraph explaining how the lang tool works. Placeholders indicate where to add <code> tags",
+        "placeholders": {
+            "CODE_START": {
+                "content": "$1",
+                "example": "<code>"
+            },
+            "CODE_END": {
+                "content": "$2",
+                "example": "</code>"
+            }
+        }
+    },
+    "helpCountTools": {
+        "message": "Count Elements",
+        "description": "The help page's tool heading for the element counting tools"
+    },
+    "helpCountToolsParagraph": {
+        "message": "Provides three counting options that add 1-indexed overlays to tables, iframes, or paragraphs. This makes it easier to find the n-th element when reviewing accessibility reports.",
+        "description": "The help page's paragraph explaining how the element counting tools work"
+    },
+    "helpRawEditor": {
+        "message": "Raw HTML Editor",
+        "description": "The help page's heading for the automatic raw HTML editor option"
+    },
+    "helpRawEditorParagraph": {
+        "message": "When enabled, this tool automatically switches the Canvas editor from the graphical editor to the raw HTML view. This setting preserves your preference for the raw HTML editor.",
+        "description": "The help page's paragraph explaining how the automatic raw HTML editor option works"
+    },
+    "helpDropdowns": {
+        "message": "Open Dropdown Menus",
+        "description": "The help page's heading for the automatic dropdown expansion option"
+    },
+    "helpDropdownsParagraph": {
+        "message": "When enabled, loading a Canvas page automatically expands dropdown menus so all content is visible for inspection. Note that Canvas sometimes expects only one dropdown to be open at a time, so the resulting layout may appear differently than it would normally.",
+        "description": "The help page's paragraph explaining how the automatic dropdown expansion option works"
+    },
+    "helpContrastInspector": {
+        "message": "Color Contrast Inspector",
+        "description": "The help page's heading for the contrast inspection tool"
+    },
+    "helpContrastInspectorParagraph": {
+        "message": "Enables a hover inspector that shows the hex codes for text and background colors. Use $CODE_START$left-click$CODE_END$ or $CODE_START$right-click$CODE_END$ to copy hex codes. The inspector also reports whether the color contrast passes WCAG guidelines, taking font size into account.",
+        "description": "The help page's paragraph explaining how the contrast inspection tool works. Placeholders indicate where to add <code> tags",
+        "placeholders": {
+            "CODE_START": {
+                "content": "$1",
+                "example": "<code>"
+            },
+            "CODE_END": {
+                "content": "$2",
+                "example": "</code>"
+            }
+        }
+    },
+    "helpDownloadSLA": {
+        "message": "Download SLA Files",
+        "description": "The help page's heading for the SLA downloader tool"
+    },
+    "helpDownloadSLAParagraph": {
+        "message": "If you are on a Teamwork page, this tool attempts to download SLA reports using existing filters that contain $CODE_START$SLA - $CODE_END$ in their filter name.",
+        "description": "The help page's paragraph explaining how the SLA downloader tool works. Placeholders indicate where to add <code> tags",
+        "placeholders": {
+            "CODE_START": {
+                "content": "$1",
+                "example": "<code>"
+            },
+            "CODE_END": {
+                "content": "$2",
+                "example": "</code>"
+            }
+        }
+    },
+    "helpUserSettingsTitle": {
+        "message": "User Settings",
+        "description": "The help page's subheading for descriptions of each setting"
+    },
+    "helpSettingRunAlways": {
+        "message": "Run Enabled Tools on $BOLD_START$All$BOLD_END$ Pages",
+        "description": "The help page's heading for the setting to always run tools. Placeholders indicate where to add <strong> tags",
+        "placeholders": {
+            "BOLD_START": {
+                "content": "$1",
+                "example": "<strong>"
+            },
+            "BOLD_END": {
+                "content": "$2",
+                "example": "</strong>"
+            }
+        }
+    },
+    "helpSettingRunAlwaysParagraph": {
+        "message": "When enabled, the main six A11y tools will automatically run (if enabled), regardless of what page is being viewed. Your per-tool preferences are saved.",
+        "description": "The help page's paragraph explaining the setting to always run tools"
+    },
+    "helpSettingNumpadHotkeys": {
+        "message": "Enable Numpad $CODE_START$+$CODE_END$ / $CODE_START$-$CODE_END$ Hotkeys for A11y Tools",
+        "description": "The help page's heading for the setting to enable numpad hotkeys. Placeholders indicate where to add <code> tags",
+        "placeholders": {
+            "CODE_START": {
+                "content": "$1",
+                "example": "<code>"
+            },
+            "CODE_END": {
+                "content": "$2",
+                "example": "</code>"
+            }
+        }
+    },
+    "helpSettingNumpadHotkeysParagraph": {
+        "message": "When enabled, the numpad $CODE_START$+$CODE_END$ key activates all primary a11y tools and the numpad $CODE_START$-$CODE_END$ key deactivates them all.",
+        "description": "The help page's paragraph explaining the setting to enable numpad hotkeys. Placeholders indicate where to add <code> tags",
+        "placeholders": {
+            "CODE_START": {
+                "content": "$1",
+                "example": "<code>"
+            },
+            "CODE_END": {
+                "content": "$2",
+                "example": "</code>"
+            }
+        }
+    },
+    "helpSettingDropdownHotkeys": {
+        "message": "Enable $CODE_START$$ALT_KEY$ + &darr;$CODE_END$ / $CODE_START$&uarr;$CODE_END$ to Expand/Collapse Dropdowns",
+        "description": "The help page's heading for the setting to enable dropdown hotkeys. Placeholders indicate where to add <code> tags and the user's alt key",
+        "placeholders": {
+            "CODE_START": {
+                "content": "$1",
+                "example": "<code>"
+            },
+            "CODE_END": {
+                "content": "$2",
+                "example": "</code>"
+            },
+            "ALT_KEY": {
+                "content": "$3",
+                "example": "Alt"
+            }
+        }
+    },
+    "helpSettingDropdownHotkeysParagraph": {
+        "message": "When enabled, using $CODE_START$$ALT_KEY$ + &darr;$CODE_END$ expands all Canvas dropdowns and $CODE_START$$ALT_KEY$ + &uarr;$CODE_END$ collapses them.",
+        "description": "The help page's paragraph explaining the setting to enable dropdown hotkeys. Placeholders indicate where to add <code> tags and the user's alt key",
+        "placeholders": {
+            "CODE_START": {
+                "content": "$1",
+                "example": "<code>"
+            },
+            "CODE_END": {
+                "content": "$2",
+                "example": "</code>"
+            },
+            "ALT_KEY": {
+                "content": "$3",
+                "example": "Alt"
+            }
+        }
+    },
+    "helpSettingHighlights": {
+        "message": "Enable Raw HTML Editor Highlights",
+        "description": "The help page's heading for the setting to enable raw HTML editor highlights"
+    },
+    "helpSettingHighlightsIntro": {
+        "message": "When enabled, the raw HTML editor in Canvas highlights elements related to accessibility, including:",
+        "description": "The help page's intro paragraph explaining the setting to enable raw HTML editor highlights"
+    },
+    "helpSettingHighlightsAriaLabel": {
+        "message": "$CODE_START$aria-label=\"...\"$CODE_END$",
+        "description": "The list item for aria-labels on the help page's setting description of raw HTML editor highlights. Placeholders indicate where to add <code> tags",
+        "placeholders": {
+            "CODE_START": {
+                "content": "$1",
+                "example": "<code>"
+            },
+            "CODE_END": {
+                "content": "$2",
+                "example": "</code>"
+            }
+        }
+    },
+    "helpSettingHighlightsAriaDescription": {
+        "message": "$CODE_START$title=\"...\"$CODE_END$ or $CODE_START$aria-description=\"...\"$CODE_END$",
+        "description": "The list item for titles and aria-descriptions on the help page's setting description of raw HTML editor highlights. Placeholders indicate where to add <code> tags",
+        "placeholders": {
+            "CODE_START": {
+                "content": "$1",
+                "example": "<code>"
+            },
+            "CODE_END": {
+                "content": "$2",
+                "example": "</code>"
+            }
+        }
+    },
+    "helpSettingHighlightsAlt": {
+        "message": "$CODE_START$alt=\"...\"$CODE_END$",
+        "description": "The list item for alt on the help page's setting description of raw HTML editor highlights. Placeholders indicate where to add <code> tags",
+        "placeholders": {
+            "CODE_START": {
+                "content": "$1",
+                "example": "<code>"
+            },
+            "CODE_END": {
+                "content": "$2",
+                "example": "</code>"
+            }
+        }
+    },
+    "helpSettingHighlightsTable": {
+        "message": "$CODE_START$&lt;table&gt;$CODE_END$ (table tags)",
+        "description": "The list item for table on the help page's setting description of raw HTML editor highlights. Placeholders indicate where to add <code> tags",
+        "placeholders": {
+            "CODE_START": {
+                "content": "$1",
+                "example": "<code>"
+            },
+            "CODE_END": {
+                "content": "$2",
+                "example": "</code>"
+            }
+        }
+    },
+    "helpSettingHighlightsHeading": {
+        "message": "$CODE_START$&lt;h#&gt;...&lt;/h#&gt;$CODE_END$ (heading tags; darker for larger headings)",
+        "description": "The list item for headings on the help page's setting description of raw HTML editor highlights. Placeholders indicate where to add <code> tags",
+        "placeholders": {
+            "CODE_START": {
+                "content": "$1",
+                "example": "<code>"
+            },
+            "CODE_END": {
+                "content": "$2",
+                "example": "</code>"
+            }
+        }
+    },
+    "helpSettingHighlightsLang": {
+        "message": "$CODE_START$lang=\"...\"$CODE_END$",
+        "description": "The list item for lang on the help page's setting description of raw HTML editor highlights. Placeholders indicate where to add <code> tags",
+        "placeholders": {
+            "CODE_START": {
+                "content": "$1",
+                "example": "<code>"
+            },
+            "CODE_END": {
+                "content": "$2",
+                "example": "</code>"
+            }
+        }
+    },
+    "helpSettingHighlightsInvisibleLinks": {
+        "message": "Invisible links",
+        "description": "The list item for invisible links on the help page's setting description of raw HTML editor highlights"
+    },
+    "helpSettingAdditionalToolbar": {
+        "message": "Enable Additional Raw Editor Toolbar",
+        "description": "The help page's heading for the setting to enable an additional toolbar in Canvas's editor"
+    },
+    "helpSettingAdditionalToolbarParagraph": {
+        "message": "When enabled, the raw HTML editor in Canvas receives an additional menu that includes a refined search tool (integrates with $CODE_START$$MOD_KEY$ + F$CODE_END$), an easier-to-access Save button, and alt text and aria-label fixing tools. Activating these will prompt you to choose or type accessible text for each image or iframe. Finally, enabling this option also adds the ability to save edits with $CODE_START$$MOD_KEY$ + S$CODE_END$.",
+        "description": "The help page's paragraph explaining the setting to enable an additional toolbar in Canvas's editor. Placeholders indicate where to add <code> tags and the user's modifier key",
+        "placeholders": {
+            "CODE_START": {
+                "content": "$1",
+                "example": "<code>"
+            },
+            "CODE_END": {
+                "content": "$2",
+                "example": "</code>"
+            },
+            "MOD_KEY": {
+                "content": "$3",
+                "example": "Ctrl"
+            }
+        }
+    },
+    "helpSettingExpandEditor": {
+        "message": "Expand Canvas Edit Pages by Default",
+        "description": "The help page's heading for the setting to enable automatically expanding Canvas editors"
+    },
+    "helpSettingExpandEditorParagraph": {
+        "message": "When enabled, the editors in Canvas open in a larger view by default. This includes both the graphical editor and the raw HTML editor.",
+        "description": "The help page's paragraph explaining the setting to enable automatically expanding Canvas editors"
+    },
+    "helpSettingHighlightTableHeaders": {
+        "message": "Highlight Table Headers",
+        "description": "The help page's heading for the setting to enable highlighting <th> tags in tables"
+    },
+    "helpSettingHighlightTableHeadersParagraph": {
+        "message": "When enabled, the main a11y table tool will also highlight all $CODE_START$&lt;th&gt;$CODE_END$ header cells, making them easier to identify.",
+        "description": "The help page's paragraph explaining the setting to enable highlighting <th> tags in tables. Placeholders indicate where to add <code> tags",
+        "placeholders": {
+            "CODE_START": {
+                "content": "$1",
+                "example": "<code>"
+            },
+            "CODE_END": {
+                "content": "$2",
+                "example": "</code>"
+            }
+        }
+    },
+    "helpSettingModuleCounting": {
+        "message": "Enable Counting Canvas Modules",
+        "description": "The help page's heading for the setting to enable counting modules in Canvas"
+    },
+    "helpSettingModuleCountingParagraph": {
+        "message": "When enabled, overlays will be added to count Canvas modules on the Modules page and the Home page (if applicable). Overlays are 1-indexed. Each module overlay also includes a link to open all pages in that module.",
+        "description": "The help page's paragraph explaining the setting to enable counting modules in Canvas"
+    },
+    "helpSettingFilePaths": {
+        "message": "Enable Canvas File Paths on Hover",
+        "description": "The help page's heading for the setting to enable Canvas file paths on hover"
+    },
+    "helpSettingFilePathsParagraph": {
+        "message": "When enabled, hovering over a file on the Canvas Files page shows the file path as a tooltip and adds a link to open the folder that contains the file. This especially helps when using the Canvas file search tool.",
+        "description": "The help page's paragraph explaining the setting to enable Canvas file paths on hover"
+    },
+    "helpSettingH5PHotkey": {
+        "message": "Enable $CODE_START$$MOD_KEY$ + Q$CODE_END$ for H5P Language Replacement",
+        "description": "The help page's heading for the setting to enable hotkeys for H5P language replacement. Placeholders indicate where to add <code> tags and the user's modifier key",
+        "placeholders": {
+            "CODE_START": {
+                "content": "$1",
+                "example": "<code>"
+            },
+            "CODE_END": {
+                "content": "$2",
+                "example": "</code>"
+            },
+            "MOD_KEY": {
+                "content": "$3",
+                "example": "Ctrl"
+            }
+        }
+    },
+    "helpSettingH5PHotkeyParagraph": {
+        "message": "When enabled, this setting allows you to apply the currently chosen language attribute to highlighted text within H5P activities by using $CODE_START$$MOD_KEY$ + Q$CODE_END$. Additionally, when you open the language selection menu within H5P activities, it will automatically scroll to the currently chosen language.",
+        "description": "The help page's paragraph explaining the setting to enable hotkeys for H5P language replacement. Placeholders indicate where to add <code> tags and the user's modifier key",
+        "placeholders": {
+            "CODE_START": {
+                "content": "$1",
+                "example": "<code>"
+            },
+            "CODE_END": {
+                "content": "$2",
+                "example": "</code>"
+            },
+            "MOD_KEY": {
+                "content": "$3",
+                "example": "Ctrl"
+            }
+        }
+    },
+    "helpSettingCurrentLanguage": {
+        "message": "Current H5P Language",
+        "description": "The help page's heading for the setting to change the current language for H5P language replacement"
+    },
+    "helpSettingCurrentLanguageParagraph": {
+        "message": "This setting allows you to choose which language to use for the above setting. Language input is case-insensitive and utilizes a partial match. This setting is persistent.",
+        "description": "The help page's paragraph explaining the setting to change the current language for H5P language replacement"
+    },
+    "helpQuestionsTitle": {
+        "message": "Frequently Asked Questions",
+        "description": "The help page's subheading for frequently asked questions"
+    },
+    "helpQuestionA11y": {
+        "message": "What does \"a11y\" mean?",
+        "description": "The help page's FAQ for what 'a11y' means"
+    },
+    "helpAnswerA11y": {
+        "message": "A11y is the standard abbreviation for \"accessibility\". The number 11 represents the eleven letters between \"a\" and \"y\".",
+        "description": "The help page's FAQ answer for what 'a11y' means"
+    },
+    "helpQuestionNotRunning": {
+        "message": "Why aren't the a11y tools automatically running?",
+        "description": "The help page's FAQ for why tools aren't automatically running"
+    },
+    "helpAnswerNotRunning": {
+        "message": "By default, the a11y tools only automatically run on Canvas content pages. Since some pages on Canvas don't support editing, the tools won't automatically run on those. This includes pages like Modules, Files, Settings, and similar views. To have the tools automatically run everywhere, enable the $BOLD_START$Run Enabled Tools on All Pages$BOLD_END$ setting and ensure the a11y tools are enabled.",
+        "description": "The help page's FAQ answer for why tools aren't automatically running. Placeholders indicate where to add <strong> tags",
+        "placeholders": {
+            "BOLD_START": {
+                "content": "$1",
+                "example": "<strong>"
+            },
+            "BOLD_END": {
+                "content": "$2",
+                "example": "</strong>"
+            }
+        }
+    },
+    "helpQuestionPageUpdate": {
+        "message": "Why doesn't the page update when I change a setting?",
+        "description": "The help page's FAQ for why nothing updates when changing a setting"
+    },
+    "helpAnswerPageUpdate": {
+        "message": "Some tools and settings require a page refresh to take effect. If you don't see changes happen, try reloading the page.",
+        "description": "The help page's FAQ answer for why nothing updates when changing a setting"
+    },
+    "helpQuestionSettingsPreserved": {
+        "message": "Why aren't my a11y tool settings preserved?",
+        "description": "The help page's FAQ for why the user's settings aren't preserved"
+    },
+    "helpAnswerSettingsPreserved": {
+        "message": "Tool settings are only saved on pages that the tools will also automatically run on. If you enable tools on a page where they don't run (such as the Modules page), those preferences won't be saved. When the $BOLD_START$Run Enabled Tools on All Pages$BOLD_END$ setting is enabled, changes to a11y tool settings will always be preserved.",
+        "description": "The help page's FAQ answer for why the user's settings aren't preserved. Placeholders indicate where to add <strong> tags",
+        "placeholders": {
+            "BOLD_START": {
+                "content": "$1",
+                "example": "<strong>"
+            },
+            "BOLD_END": {
+                "content": "$2",
+                "example": "</strong>"
+            }
+        }
+    },
+    "helpQuestionEditorExpanding": {
+        "message": "Why isn't the Canvas edit box expanding?",
+        "description": "The help page's FAQ for why the Canvas editor isn't expanding"
+    },
+    "helpAnswerEditorExpanding": {
+        "message": "The edit box only expands when there's enough content to benefit from the expansion. If the page content is too small, the extension won't expand the edit box.",
+        "description": "The help page's FAQ answer for why the Canvas editor isn't expanding"
+    }
+}

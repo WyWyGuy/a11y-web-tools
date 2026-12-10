@@ -81,12 +81,12 @@
     modules.forEach((mod, i) => {
         const label = document.createElement('div');
         label.className = 'AccessibilityModule AccessibilityModule-label';
-        label.textContent = `Module ${i + 1}`;
+        label.textContent = chrome.i18n.getMessage("moduleToolLabel", i+1);
 
         const openAllBtn = document.createElement('button');
         openAllBtn.type = 'button';
         openAllBtn.className = 'open-all-links';
-        openAllBtn.textContent = 'Open all pages';
+        openAllBtn.textContent = chrome.i18n.getMessage("moduleToolOpenAll");
         label.appendChild(openAllBtn);
 
         openAllBtn.addEventListener('click', (e) => {
